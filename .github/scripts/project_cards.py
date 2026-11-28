@@ -387,27 +387,22 @@ def collect(project: dict, previous: dict) -> dict:
 
 
 STYLE = """
-  .card { fill:#ffffff; stroke:#d0d7de; }
-  .tile { fill:#f6f8fa; }
-  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill:#1f2328; }
-  .title { font-size:15px; font-weight:600; }
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill:#ffffff; }
+  .title { font-size:15px; font-weight:700; }
   .value { font-size:20px; font-weight:700; }
-  .label, .note { fill:#656d76; }
-  .label { font-size:11.5px; }
-  .note  { font-size:11px; }
-  .icon { fill:#1f2328; }
-  .frame { fill:#ffffff; stroke:#d0d7de; }
-  .bar { fill:#000091; }
-  @media (prefers-color-scheme: dark) {
-    .card { fill:#0d1117; stroke:#30363d; }
-    .tile { fill:#161b22; }
-    text { fill:#e6edf3; }
-    .label, .note { fill:#8b949e; }
-    .icon { fill:#e6edf3; }
-    .frame { stroke:#30363d; }
-    .bar { fill:#8585f6; }
-  }
+  .label { font-size:11.5px; fill:#ffffff; fill-opacity:.72; }
+  .note  { font-size:11px; fill:#ffffff; fill-opacity:.85; }
+  .tile { fill:#ffffff; fill-opacity:.12; stroke:#ffffff; stroke-opacity:.30; stroke-width:1; }
+  .icon { fill:#ffffff; }
+  .frame { fill:#ffffff; stroke:#ffffff; stroke-opacity:.30; }
 """
+
+# Dark tinted cards, like the banners of the profile (identity of each owner): GitLab is Zairakai (violet), GitHub is
+# Stanislas-Poisson (blue). Each entry: card gradient (top, bottom), icon tile gradient (start, end).
+THEMES = {
+    "gitlab": ("#2E1450", "#150A26", "#A855F7", "#DB2777"),
+    "github": ("#10245A", "#08122F", "#3B82F6", "#1D4ED8"),
+}
 
 
 def tile(x: int, y: int, value: str, label: str) -> str:
@@ -426,22 +421,39 @@ def tiles(x: int, items: list[tuple[str, str]]) -> str:
 
 def panel(x: int, title: str, icon: str, body: str, note: str, height: int = 238) -> str:
     return (
-        f'<rect x="{x}" y="0" width="408" height="{height}" rx="10" class="card"/>'
+        f'<rect x="{x}" y="0" width="408" height="{height}" rx="16" fill="url(#card-bg)"/>'
+        f'<g clip-path="url(#card-clip)"><ellipse cx="{x + 204}" cy="-70" rx="260" ry="120" fill="#fff" fill-opacity=".09"/></g>'
+        f'<rect x="{x + 1}" y="1" width="406" height="{height - 2}" rx="15" fill="none" stroke="#94A3B8" stroke-opacity=".55" stroke-width="2"/>'
         f'{icon}<text x="{x + 56}" y="35" class="title">{escape(title)}</text>{body}'
         + (f'<text x="{x + 20}" y="{height - 20}" class="note">{escape(note)}</text>' if note else "")
     )
 
 
-def svg(width: int, label: str, content: str, height: int = 238) -> str:
+def svg(width: int, label: str, content: str, height: int = 238, platform: str = "github") -> str:
+    top, bottom, start, end = THEMES[platform]
+    defs = (
+        f'<defs><linearGradient id="card-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/><stop offset="1" stop-color="{bottom}"/></linearGradient>'
+        f'<linearGradient id="icon-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{start}"/><stop offset="1" stop-color="{end}"/></linearGradient>'
+        f'<clipPath id="card-clip"><rect x="0" y="0" width="{width}" height="{height}" rx="16"/></clipPath></defs>'
+    )
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 {width + 2} {height + 2}" width="{width + 2}" height="{height + 2}" '
-        f'role="img" aria-label="{escape(label)}"><style>{STYLE}</style>{content}</svg>\n'
+        f'role="img" aria-label="{escape(label)}"><style>{STYLE}</style>{defs}{content}</svg>\n'
     )
 
 
-def platform_icon(platform: str, x: int = 20) -> str:
+def icon_tile(glyph: str) -> str:
+    """The glyph in white on a rounded gradient tile, as the icons of the repositories."""
+    return (
+        '<rect x="16" y="12" width="34" height="34" rx="9" fill="url(#icon-bg)"/>'
+        '<rect x="16.5" y="12.5" width="33" height="33" rx="8.5" fill="none" stroke="#fff" stroke-opacity=".22"/>'
+        f"{glyph}"
+    )
+
+
+def platform_icon(platform: str) -> str:
     path = GITHUB_ICON if platform == "github" else GITLAB_ICON
-    return f'<g transform="translate({x} 16) scale(1.08)"><path class="icon" d="{path}"/></g>'
+    return icon_tile(f'<g transform="translate(22.2 18.2) scale(.9)"><path class="icon" d="{path}"/></g>')
 
 
 MAX_TILES = 6
@@ -517,7 +529,7 @@ def project_card(data: dict) -> str:
         host = "GitHub" if data["platform"] == "github" else "GitLab"
         names = {"packagist": "Packagist", "npm": "npm"}
         note = host + (f" and {names[data['registry'].split(':')[0]]}" if package else "") + ", public figures."
-    return svg(408, f"Statistics of {data['name']}", panel(0, data["name"], platform_icon(data["platform"]), body, note, height), height)
+    return svg(408, f"Statistics of {data['name']}", panel(0, data["name"], platform_icon(data["platform"]), body, note, height), height, data["platform"])
 
 
 def totals(collected: list[dict]) -> dict:
@@ -566,7 +578,7 @@ def overview_card(collected: list[dict], title: str, platform: str) -> str:
         (compact(sums["stars"]), "stars"),
         (compact(sums["open_issues"]), "open issues"),
     ]
-    return svg(408, title, panel(0, title, platform_icon(platform), tiles(0, items), "Sum of the cards of this page."))
+    return svg(408, title, panel(0, title, platform_icon(platform), tiles(0, items), "Sum of the cards of this page."), platform=platform)
 
 
 def collect_data_gouv(dataset_id: str) -> dict:
@@ -664,8 +676,8 @@ def github_card(hub: dict) -> str:
 
 
 def content_card(dataset: dict | None) -> str:
-    box_icon = (
-        '<g transform="translate(20 15) scale(1.1)"><path class="icon" '
+    box_icon = icon_tile(
+        '<g transform="translate(22.2 18.2) scale(.9)"><path class="icon" '
         'd="M12 1 3 5.5v9L12 19l9-4.5v-9zm0 2.2 5.9 2.9L12 9 6.1 6.1zM5 7.7l6 3v6.5l-6-3zm14 0v6.5l-6 3v-6.5z"/></g>'
     )
     labels = ("regions", "departments", "communes", "postal entries", "code successions", "BAN points")
