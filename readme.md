@@ -1,4 +1,4 @@
-# I take over the code that nobody wants to touch anymore.
+# I take over the code that nobody wants to touch anymore
 
 Senior fullstack developer, 10+ years of experience. Takeover of undocumented legacy code, performance tuning, database migration, CI/CD.
 
@@ -25,8 +25,10 @@ Since 2022 I have been building in public, live on [Twitch][twitch], an open-sou
 ## Stats
 
 <p align="center">
-  <img src="assets/projects/overview-github.svg" width="410" style="max-width: 100%;" alt="Stanislas-Poisson on GitHub: languages and key figures" />
-  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/projects/overview-gitlab.svg" width="410" style="max-width: 100%;" alt="Zairakai on GitLab: languages and key figures" />
+  <img src="assets/projects/overview-github.svg" width="720" style="max-width: 100%;" alt="Stanislas-Poisson on GitHub: languages and key figures" />
+</p>
+<p align="center">
+  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/projects/overview-gitlab.svg" width="720" style="max-width: 100%;" alt="Zairakai on GitLab: languages and key figures" />
 </p>
 
 ## Find me
