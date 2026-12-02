@@ -59,13 +59,8 @@ Built in the open with live coding on [Twitch][twitch], on [gitlab.com/zairakai]
 ## Stats
 
 <p align="center">
-  <img src="assets/stats.svg" width="410" style="max-width: 100%;" alt="GitHub stats" />
-  <img src="assets/top-langs.svg" width="410" style="max-width: 100%;" alt="Top languages on GitHub" />
-</p>
-
-<p align="center">
-  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/stats.svg" width="410" style="max-width: 100%;" alt="GitLab stats" />
-  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/top-langs.svg" width="410" style="max-width: 100%;" alt="Top languages on GitLab" />
+  <img src="assets/projects/overview-github.svg" width="410" style="max-width: 100%;" alt="Stanislas-Poisson on GitHub: languages and key figures" />
+  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/projects/overview-gitlab.svg" width="410" style="max-width: 100%;" alt="Zairakai on GitLab: languages and key figures" />
 </p>
 
 ## Find me
