@@ -1,4 +1,1048 @@
 {
+  "dataset_data": {
+    "data_gouv": {
+      "discussions": 0,
+      "downloads": 12198,
+      "last_update": "2026-11-23T16:28:05.038000+00:00",
+      "quality": 100,
+      "reuses": 3,
+      "views": 53015,
+      "views_by_format": {
+        "csv": 465,
+        "json": 44,
+        "txt": 51,
+        "zip": 248
+      }
+    },
+    "dataset": {
+      "built_at": "2026-11-23T16:27:27Z",
+      "cities": 35510,
+      "cities_by_source": {
+        "ban": 35295,
+        "commune_centre": 36,
+        "nominatim": 179
+      },
+      "cog_vintage": "2026",
+      "communes": 35015,
+      "departments": 110,
+      "generated_at": "2026-11-23",
+      "laposte_version": "2026-11",
+      "regions": 18,
+      "successions": 8480
+    },
+    "github": {
+      "clones_total": 2385,
+      "details": {
+        "community_health_percent": 100,
+        "counts": {
+          "branches": 8,
+          "commits": 198,
+          "contributors": 3,
+          "forks": 18,
+          "open_issues_and_prs": 7,
+          "open_pull_requests": 5,
+          "pull_requests": 116,
+          "releases": 13,
+          "stars": 87,
+          "tags": 13,
+          "watchers": 4
+        },
+        "created_at": "2017-12-02T14:11:59Z",
+        "default_branch": "main",
+        "description": "Dataset of the regions, departments, communes and postal codes of France, with one GPS point per postal code and the history of changes. Built from INSEE, La Poste, BAN and geo.api.gouv.fr.",
+        "homepage": "https://www.data.gouv.fr/datasets/regions-departements-villes-et-villages-de-france-et-doutre-mer",
+        "id": "github:Stanislas-Poisson/French-Postal-Code",
+        "is_archived": false,
+        "is_fork": false,
+        "language": "PHP",
+        "languages": {
+          "Makefile": {
+            "bytes": 5295,
+            "percent": 1.6
+          },
+          "PHP": {
+            "bytes": 326207,
+            "percent": 96.3
+          },
+          "Shell": {
+            "bytes": 7279,
+            "percent": 2.1
+          }
+        },
+        "license": "MIT",
+        "pushed_at": "2026-11-29T13:53:04Z",
+        "releases": [
+          {
+            "assets": [
+              {
+                "downloads": 34,
+                "name": "french-postal-code-4.1.4-csv.zip",
+                "size": 2145392
+              },
+              {
+                "downloads": 12,
+                "name": "french-postal-code-4.1.4-json.zip",
+                "size": 2562480
+              },
+              {
+                "downloads": 3,
+                "name": "french-postal-code-4.1.4-package.zip",
+                "size": 1882706
+              },
+              {
+                "downloads": 12,
+                "name": "french-postal-code-4.1.4-sql.zip",
+                "size": 1964167
+              },
+              {
+                "downloads": 17,
+                "name": "SHA256SUMS",
+                "size": 483
+              },
+              {
+                "downloads": 23,
+                "name": "statistics.json",
+                "size": 360
+              }
+            ],
+            "downloads": 101,
+            "prerelease": false,
+            "published_at": "2026-11-23T16:27:40Z",
+            "tag": "4.1.4"
+          },
+          {
+            "assets": [
+              {
+                "downloads": 70,
+                "name": "french-postal-code-4.1.3-csv.zip",
+                "size": 2145243
+              },
+              {
+                "downloads": 30,
+                "name": "french-postal-code-4.1.3-json.zip",
+                "size": 2562560
+              },
+              {
+                "downloads": 5,
+                "name": "french-postal-code-4.1.3-package.zip",
+                "size": 1882756
+              },
+              {
+                "downloads": 33,
+                "name": "french-postal-code-4.1.3-sql.zip",
+                "size": 1964210
+              },
+              {
+                "downloads": 40,
+                "name": "SHA256SUMS",
+                "size": 483
+              },
+              {
+                "downloads": 44,
+                "name": "statistics.json",
+                "size": 360
+              }
+            ],
+            "downloads": 222,
+            "prerelease": false,
+            "published_at": "2026-11-09T14:19:31Z",
+            "tag": "4.1.3"
+          },
+          {
+            "assets": [
+              {
+                "downloads": 107,
+                "name": "french-postal-code-4.1.2-csv.zip",
+                "size": 2145385
+              },
+              {
+                "downloads": 51,
+                "name": "french-postal-code-4.1.2-json.zip",
+                "size": 2562569
+              },
+              {
+                "downloads": 9,
+                "name": "french-postal-code-4.1.2-package.zip",
+                "size": 1882971
+              },
+              {
+                "downloads": 66,
+                "name": "french-postal-code-4.1.2-sql.zip",
+                "size": 1964355
+              },
+              {
+                "downloads": 64,
+                "name": "SHA256SUMS",
+                "size": 483
+              },
+              {
+                "downloads": 100,
+                "name": "statistics.json",
+                "size": 360
+              }
+            ],
+            "downloads": 397,
+            "prerelease": false,
+            "published_at": "2026-10-09T13:49:21Z",
+            "tag": "4.1.2"
+          },
+          {
+            "assets": [
+              {
+                "downloads": 13,
+                "name": "french-postal-code-4.1.1-csv.zip",
+                "size": 2145449
+              },
+              {
+                "downloads": 16,
+                "name": "french-postal-code-4.1.1-json.zip",
+                "size": 2562514
+              },
+              {
+                "downloads": 5,
+                "name": "french-postal-code-4.1.1-package.zip",
+                "size": 1882913
+              },
+              {
+                "downloads": 10,
+                "name": "french-postal-code-4.1.1-sql.zip",
+                "size": 1964322
+              },
+              {
+                "downloads": 10,
+                "name": "SHA256SUMS",
+                "size": 483
+              },
+              {
+                "downloads": 14,
+                "name": "statistics.json",
+                "size": 320
+              }
+            ],
+            "downloads": 68,
+            "prerelease": false,
+            "published_at": "2026-10-08T15:29:02Z",
+            "tag": "4.1.1"
+          },
+          {
+            "assets": [
+              {
+                "downloads": 45,
+                "name": "french-postal-code-4.0.0-csv.zip",
+                "size": 2145345
+              },
+              {
+                "downloads": 19,
+                "name": "french-postal-code-4.0.0-json.zip",
+                "size": 2562544
+              },
+              {
+                "downloads": 7,
+                "name": "french-postal-code-4.0.0-package.zip",
+                "size": 1882785
+              },
+              {
+                "downloads": 25,
+                "name": "french-postal-code-4.0.0-sql.zip",
+                "size": 1963563
+              },
+              {
+                "downloads": 25,
+                "name": "SHA256SUMS",
+                "size": 483
+              },
+              {
+                "downloads": 33,
+                "name": "statistics.json",
+                "size": 320
+              }
+            ],
+            "downloads": 154,
+            "prerelease": false,
+            "published_at": "2026-10-02T15:09:46Z",
+            "tag": "4.0.0"
+          },
+          {
+            "assets": [
+              {
+                "downloads": 100,
+                "name": "French-zip-code-3.0.0-CSV.tar.gz",
+                "size": 1179192
+              },
+              {
+                "downloads": 314,
+                "name": "French-zip-code-3.0.0-CSV.zip",
+                "size": 1178997
+              },
+              {
+                "downloads": 144,
+                "name": "French-zip-code-3.0.0-JSON.tar.gz",
+                "size": 1397310
+              },
+              {
+                "downloads": 230,
+                "name": "French-zip-code-3.0.0-JSON.zip",
+                "size": 1396803
+              },
+              {
+                "downloads": 142,
+                "name": "French-zip-code-3.0.0-SQL.tar.gz",
+                "size": 1252861
+              },
+              {
+                "downloads": 248,
+                "name": "French-zip-code-3.0.0-SQL.zip",
+                "size": 1253284
+              }
+            ],
+            "downloads": 1178,
+            "prerelease": false,
+            "published_at": "2018-07-05T12:17:30Z",
+            "tag": "3.0.0"
+          },
+          {
+            "assets": [
+              {
+                "downloads": 30,
+                "name": "French-zip-code-2.0.0.tar.gz",
+                "size": 3794433
+              },
+              {
+                "downloads": 66,
+                "name": "French-zip-code-2.0.0.zip",
+                "size": 3795094
+              }
+            ],
+            "downloads": 96,
+            "prerelease": false,
+            "published_at": "2018-06-19T09:27:46Z",
+            "tag": "2.0.0"
+          },
+          {
+            "assets": [],
+            "downloads": 0,
+            "prerelease": false,
+            "published_at": "2018-05-29T06:44:22Z",
+            "tag": "1.3.1"
+          },
+          {
+            "assets": [],
+            "downloads": 0,
+            "prerelease": false,
+            "published_at": "2018-04-21T08:30:12Z",
+            "tag": "1.3.0"
+          },
+          {
+            "assets": [],
+            "downloads": 0,
+            "prerelease": false,
+            "published_at": "2018-03-14T08:03:11Z",
+            "tag": "1.2.0"
+          },
+          {
+            "assets": [],
+            "downloads": 0,
+            "prerelease": false,
+            "published_at": "2018-01-06T07:29:37Z",
+            "tag": "1.1.0"
+          },
+          {
+            "assets": [],
+            "downloads": 0,
+            "prerelease": false,
+            "published_at": "2017-12-08T18:35:33Z",
+            "tag": "1.0.1"
+          },
+          {
+            "assets": [],
+            "downloads": 0,
+            "prerelease": false,
+            "published_at": "2017-12-04T15:10:38Z",
+            "tag": "1.0"
+          }
+        ],
+        "size_kb": 11297,
+        "topics": [
+          "communes",
+          "csv",
+          "dataset",
+          "departments",
+          "france",
+          "geocoding",
+          "gps",
+          "insee",
+          "json",
+          "laravel",
+          "open-data",
+          "php",
+          "postal-codes",
+          "regions",
+          "sql"
+        ],
+        "traffic": {
+          "paths": [
+            {
+              "count": 18,
+              "path": "/Stanislas-Poisson/French-Postal-Code",
+              "title": "Overview",
+              "uniques": 15
+            },
+            {
+              "count": 4,
+              "path": "/Stanislas-Poisson/French-Postal-Code/pulls",
+              "title": "/pulls",
+              "uniques": 2
+            },
+            {
+              "count": 1,
+              "path": "/Stanislas-Poisson/French-Postal-Code/blob/1.2.0/README.md",
+              "title": "/blob/1.2.0/README.md",
+              "uniques": 1
+            },
+            {
+              "count": 1,
+              "path": "/Stanislas-Poisson/French-Postal-Code/blob/main/CHANGELOG.md",
+              "title": "/blob/main/CHANGELOG.md",
+              "uniques": 1
+            },
+            {
+              "count": 1,
+              "path": "/Stanislas-Poisson/French-Postal-Code/blob/main/LICENSE",
+              "title": "/blob/main/LICENSE",
+              "uniques": 1
+            },
+            {
+              "count": 1,
+              "path": "/Stanislas-Poisson/French-Postal-Code/blob/main/README.md",
+              "title": "/blob/main/README.md",
+              "uniques": 1
+            },
+            {
+              "count": 1,
+              "path": "/Stanislas-Poisson/French-Postal-Code/blob/main/artisan",
+              "title": "/blob/main/artisan",
+              "uniques": 1
+            },
+            {
+              "count": 1,
+              "path": "/Stanislas-Poisson/French-Postal-Code/blob/main/docs/release.md",
+              "title": "/blob/main/docs/release.md",
+              "uniques": 1
+            },
+            {
+              "count": 1,
+              "path": "/Stanislas-Poisson/French-Postal-Code/blob/main/phpunit.xml",
+              "title": "/blob/main/phpunit.xml",
+              "uniques": 1
+            },
+            {
+              "count": 1,
+              "path": "/Stanislas-Poisson/French-Postal-Code/commit/42b57dea03e28ca4739fa1a3a5121acdc598f7e6",
+              "title": "/commit/42b57dea03e28ca4739fa1a3a5121acdc598f7e6",
+              "uniques": 1
+            }
+          ],
+          "referrers": [
+            {
+              "count": 2,
+              "referrer": "Google",
+              "uniques": 1
+            },
+            {
+              "count": 1,
+              "referrer": "data.gouv.fr",
+              "uniques": 1
+            }
+          ],
+          "since_at": "2026-09-18T00:00:00Z"
+        },
+        "updated_at": "2026-11-08T17:17:44Z",
+        "visibility": "public"
+      },
+      "forks": 18,
+      "last_commit": "2026-11-08T17:17:38Z",
+      "open_issues": 2,
+      "release_downloads": 2216,
+      "stars": 87,
+      "traffic_since_at": "2026-09-18T00:00:00Z",
+      "views_total": 329,
+      "visitors_14d": 27
+    },
+    "traffic": {
+      "clones": {
+        "2026-09-18": {
+          "count": 5,
+          "uniques": 5
+        },
+        "2026-09-19": {
+          "count": 2,
+          "uniques": 1
+        },
+        "2026-09-20": {
+          "count": 1,
+          "uniques": 1
+        },
+        "2026-09-21": {
+          "count": 1,
+          "uniques": 1
+        },
+        "2026-09-22": {
+          "count": 2,
+          "uniques": 2
+        },
+        "2026-09-23": {
+          "count": 1,
+          "uniques": 1
+        },
+        "2026-09-24": {
+          "count": 2,
+          "uniques": 2
+        },
+        "2026-09-25": {
+          "count": 1,
+          "uniques": 1
+        },
+        "2026-09-26": {
+          "count": 0,
+          "uniques": 0
+        },
+        "2026-09-27": {
+          "count": 0,
+          "uniques": 0
+        },
+        "2026-09-28": {
+          "count": 3,
+          "uniques": 1
+        },
+        "2026-09-29": {
+          "count": 0,
+          "uniques": 0
+        },
+        "2026-09-30": {
+          "count": 0,
+          "uniques": 0
+        },
+        "2026-10-01": {
+          "count": 191,
+          "uniques": 74
+        },
+        "2026-10-02": {
+          "count": 418,
+          "uniques": 157
+        },
+        "2026-10-03": {
+          "count": 99,
+          "uniques": 52
+        },
+        "2026-10-04": {
+          "count": 48,
+          "uniques": 28
+        },
+        "2026-10-05": {
+          "count": 4,
+          "uniques": 4
+        },
+        "2026-10-08": {
+          "count": 188,
+          "uniques": 63
+        },
+        "2026-10-09": {
+          "count": 203,
+          "uniques": 81
+        },
+        "2026-10-10": {
+          "count": 82,
+          "uniques": 46
+        },
+        "2026-10-11": {
+          "count": 28,
+          "uniques": 16
+        },
+        "2026-10-12": {
+          "count": 5,
+          "uniques": 4
+        },
+        "2026-10-13": {
+          "count": 7,
+          "uniques": 7
+        },
+        "2026-10-14": {
+          "count": 134,
+          "uniques": 8
+        },
+        "2026-10-15": {
+          "count": 4,
+          "uniques": 4
+        },
+        "2026-10-16": {
+          "count": 10,
+          "uniques": 7
+        },
+        "2026-10-17": {
+          "count": 4,
+          "uniques": 4
+        },
+        "2026-10-18": {
+          "count": 10,
+          "uniques": 7
+        },
+        "2026-10-19": {
+          "count": 8,
+          "uniques": 7
+        },
+        "2026-10-20": {
+          "count": 7,
+          "uniques": 6
+        },
+        "2026-10-21": {
+          "count": 7,
+          "uniques": 6
+        },
+        "2026-10-22": {
+          "count": 16,
+          "uniques": 10
+        },
+        "2026-10-23": {
+          "count": 9,
+          "uniques": 5
+        },
+        "2026-10-24": {
+          "count": 13,
+          "uniques": 13
+        },
+        "2026-10-25": {
+          "count": 6,
+          "uniques": 4
+        },
+        "2026-10-26": {
+          "count": 17,
+          "uniques": 5
+        },
+        "2026-10-27": {
+          "count": 19,
+          "uniques": 9
+        },
+        "2026-10-28": {
+          "count": 8,
+          "uniques": 7
+        },
+        "2026-10-29": {
+          "count": 5,
+          "uniques": 5
+        },
+        "2026-10-30": {
+          "count": 4,
+          "uniques": 4
+        },
+        "2026-10-31": {
+          "count": 4,
+          "uniques": 3
+        },
+        "2026-11-01": {
+          "count": 13,
+          "uniques": 7
+        },
+        "2026-11-02": {
+          "count": 10,
+          "uniques": 9
+        },
+        "2026-11-03": {
+          "count": 17,
+          "uniques": 9
+        },
+        "2026-11-04": {
+          "count": 7,
+          "uniques": 6
+        },
+        "2026-11-05": {
+          "count": 11,
+          "uniques": 5
+        },
+        "2026-11-06": {
+          "count": 3,
+          "uniques": 3
+        },
+        "2026-11-07": {
+          "count": 109,
+          "uniques": 34
+        },
+        "2026-11-08": {
+          "count": 350,
+          "uniques": 57
+        },
+        "2026-11-09": {
+          "count": 55,
+          "uniques": 27
+        },
+        "2026-11-10": {
+          "count": 24,
+          "uniques": 12
+        },
+        "2026-11-11": {
+          "count": 13,
+          "uniques": 8
+        },
+        "2026-11-12": {
+          "count": 7,
+          "uniques": 5
+        },
+        "2026-11-13": {
+          "count": 5,
+          "uniques": 5
+        },
+        "2026-11-14": {
+          "count": 10,
+          "uniques": 8
+        },
+        "2026-11-15": {
+          "count": 7,
+          "uniques": 3
+        },
+        "2026-11-16": {
+          "count": 15,
+          "uniques": 13
+        },
+        "2026-11-17": {
+          "count": 15,
+          "uniques": 12
+        },
+        "2026-11-18": {
+          "count": 5,
+          "uniques": 5
+        },
+        "2026-11-19": {
+          "count": 22,
+          "uniques": 11
+        },
+        "2026-11-20": {
+          "count": 18,
+          "uniques": 14
+        },
+        "2026-11-21": {
+          "count": 17,
+          "uniques": 10
+        },
+        "2026-11-22": {
+          "count": 15,
+          "uniques": 9
+        },
+        "2026-11-23": {
+          "count": 18,
+          "uniques": 14
+        },
+        "2026-11-24": {
+          "count": 8,
+          "uniques": 8
+        },
+        "2026-11-25": {
+          "count": 9,
+          "uniques": 7
+        },
+        "2026-11-26": {
+          "count": 5,
+          "uniques": 5
+        },
+        "2026-11-27": {
+          "count": 7,
+          "uniques": 6
+        },
+        "2026-11-28": {
+          "count": 5,
+          "uniques": 5
+        },
+        "2026-11-29": {
+          "count": 9,
+          "uniques": 6
+        }
+      },
+      "views": {
+        "2026-09-18": {
+          "count": 3,
+          "uniques": 2
+        },
+        "2026-09-19": {
+          "count": 0,
+          "uniques": 0
+        },
+        "2026-09-20": {
+          "count": 3,
+          "uniques": 3
+        },
+        "2026-09-21": {
+          "count": 2,
+          "uniques": 1
+        },
+        "2026-09-22": {
+          "count": 4,
+          "uniques": 1
+        },
+        "2026-09-23": {
+          "count": 8,
+          "uniques": 3
+        },
+        "2026-09-24": {
+          "count": 6,
+          "uniques": 4
+        },
+        "2026-09-25": {
+          "count": 3,
+          "uniques": 3
+        },
+        "2026-09-26": {
+          "count": 3,
+          "uniques": 2
+        },
+        "2026-09-27": {
+          "count": 10,
+          "uniques": 2
+        },
+        "2026-09-28": {
+          "count": 3,
+          "uniques": 2
+        },
+        "2026-09-29": {
+          "count": 0,
+          "uniques": 0
+        },
+        "2026-09-30": {
+          "count": 3,
+          "uniques": 3
+        },
+        "2026-10-01": {
+          "count": 6,
+          "uniques": 3
+        },
+        "2026-10-02": {
+          "count": 6,
+          "uniques": 5
+        },
+        "2026-10-03": {
+          "count": 6,
+          "uniques": 6
+        },
+        "2026-10-04": {
+          "count": 1,
+          "uniques": 1
+        },
+        "2026-10-05": {
+          "count": 2,
+          "uniques": 2
+        },
+        "2026-10-08": {
+          "count": 9,
+          "uniques": 3
+        },
+        "2026-10-09": {
+          "count": 6,
+          "uniques": 4
+        },
+        "2026-10-10": {
+          "count": 2,
+          "uniques": 2
+        },
+        "2026-10-11": {
+          "count": 4,
+          "uniques": 3
+        },
+        "2026-10-12": {
+          "count": 17,
+          "uniques": 6
+        },
+        "2026-10-13": {
+          "count": 63,
+          "uniques": 4
+        },
+        "2026-10-14": {
+          "count": 3,
+          "uniques": 1
+        },
+        "2026-10-15": {
+          "count": 5,
+          "uniques": 1
+        },
+        "2026-10-16": {
+          "count": 6,
+          "uniques": 5
+        },
+        "2026-10-17": {
+          "count": 4,
+          "uniques": 3
+        },
+        "2026-10-18": {
+          "count": 2,
+          "uniques": 2
+        },
+        "2026-10-19": {
+          "count": 5,
+          "uniques": 4
+        },
+        "2026-10-20": {
+          "count": 2,
+          "uniques": 1
+        },
+        "2026-10-21": {
+          "count": 2,
+          "uniques": 2
+        },
+        "2026-10-22": {
+          "count": 0,
+          "uniques": 0
+        },
+        "2026-10-23": {
+          "count": 0,
+          "uniques": 0
+        },
+        "2026-10-24": {
+          "count": 1,
+          "uniques": 1
+        },
+        "2026-10-25": {
+          "count": 8,
+          "uniques": 5
+        },
+        "2026-10-26": {
+          "count": 6,
+          "uniques": 3
+        },
+        "2026-10-27": {
+          "count": 5,
+          "uniques": 3
+        },
+        "2026-10-28": {
+          "count": 9,
+          "uniques": 3
+        },
+        "2026-10-29": {
+          "count": 1,
+          "uniques": 1
+        },
+        "2026-10-30": {
+          "count": 7,
+          "uniques": 3
+        },
+        "2026-10-31": {
+          "count": 6,
+          "uniques": 2
+        },
+        "2026-11-01": {
+          "count": 4,
+          "uniques": 3
+        },
+        "2026-11-02": {
+          "count": 2,
+          "uniques": 2
+        },
+        "2026-11-03": {
+          "count": 15,
+          "uniques": 3
+        },
+        "2026-11-04": {
+          "count": 4,
+          "uniques": 4
+        },
+        "2026-11-05": {
+          "count": 3,
+          "uniques": 3
+        },
+        "2026-11-06": {
+          "count": 1,
+          "uniques": 1
+        },
+        "2026-11-07": {
+          "count": 2,
+          "uniques": 2
+        },
+        "2026-11-08": {
+          "count": 2,
+          "uniques": 2
+        },
+        "2026-11-09": {
+          "count": 2,
+          "uniques": 2
+        },
+        "2026-11-10": {
+          "count": 5,
+          "uniques": 4
+        },
+        "2026-11-11": {
+          "count": 1,
+          "uniques": 1
+        },
+        "2026-11-12": {
+          "count": 3,
+          "uniques": 3
+        },
+        "2026-11-13": {
+          "count": 1,
+          "uniques": 1
+        },
+        "2026-11-14": {
+          "count": 3,
+          "uniques": 3
+        },
+        "2026-11-15": {
+          "count": 1,
+          "uniques": 1
+        },
+        "2026-11-16": {
+          "count": 1,
+          "uniques": 1
+        },
+        "2026-11-17": {
+          "count": 1,
+          "uniques": 1
+        },
+        "2026-11-18": {
+          "count": 7,
+          "uniques": 5
+        },
+        "2026-11-19": {
+          "count": 2,
+          "uniques": 2
+        },
+        "2026-11-20": {
+          "count": 2,
+          "uniques": 2
+        },
+        "2026-11-21": {
+          "count": 4,
+          "uniques": 2
+        },
+        "2026-11-22": {
+          "count": 0,
+          "uniques": 0
+        },
+        "2026-11-23": {
+          "count": 5,
+          "uniques": 5
+        },
+        "2026-11-24": {
+          "count": 7,
+          "uniques": 6
+        },
+        "2026-11-25": {
+          "count": 1,
+          "uniques": 1
+        },
+        "2026-11-26": {
+          "count": 3,
+          "uniques": 3
+        },
+        "2026-11-27": {
+          "count": 1,
+          "uniques": 1
+        },
+        "2026-11-28": {
+          "count": 3,
+          "uniques": 3
+        },
+        "2026-11-29": {
+          "count": 1,
+          "uniques": 1
+        }
+      }
+    }
+  },
   "history": {
     "2026-10-06": {
       "downloads_month": 472,

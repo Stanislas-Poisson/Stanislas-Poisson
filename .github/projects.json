@@ -1,6 +1,11 @@
 {
   "github_owner": "Stanislas-Poisson",
   "gitlab_group": "zairakai",
+  "dataset": {
+    "slug": "french-postal-code",
+    "repo": "Stanislas-Poisson/French-Postal-Code",
+    "data_gouv": "5a2d54f288ee382771f2cf4f"
+  },
   "projects": [
     {"slug": "kmark", "name": "KMark", "platform": "github", "repo": "Stanislas-Poisson/KMark", "registry": "packagist:stanislas-poisson/kmark", "description": "A Markdown to HTML converter for the original Markdown: an id and CSS classes on any element, the HTML of your choice, safe by default.", "topics": ["Markdown", "Parser", "HTML", "CSS classes"]},
     {"slug": "pptx-enigma", "name": "PPTX Enigma", "platform": "github", "repo": "Stanislas-Poisson/pptx-enigma", "registry": "packagist:stanislas-poisson/pptx-enigma", "description": "Extracts the voice-over texts from the speaker notes of a PowerPoint file and writes the script of each speaker, as text, HTML or PDF.", "topics": ["PowerPoint", "Speaker notes", "Voice-over", "Scripts"]},

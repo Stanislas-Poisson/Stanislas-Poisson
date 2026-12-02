@@ -527,6 +527,67 @@ def overview_card(collected: list[dict], title: str, platform: str, icon: str, e
     return ui.frame(platform, f"{title}, {sums['projects']} {noun}: " + ", ".join(f"{label} {value}" for value, label in items), content)
 
 
+def collect_data_gouv(dataset_id: str) -> dict:
+    dataset = fetch(f"https://www.data.gouv.fr/api/1/datasets/{dataset_id}/") or {}
+    metrics = dataset.get("metrics", {})
+    quality = dataset.get("quality", {}).get("score")
+    views_by_format: dict[str, int] = {}
+    for resource in dataset.get("resources", []):
+        name = resource.get("format")
+        if name:
+            views_by_format[name] = views_by_format.get(name, 0) + (resource.get("metrics", {}).get("views") or 0)
+    return {
+        "views_by_format": views_by_format,
+        "downloads": metrics.get("resources_downloads"),
+        "views": metrics.get("views"),
+        "reuses": metrics.get("reuses"),
+        "discussions": metrics.get("discussions_open"),
+        "quality": None if quality is None else round(quality * 100),
+        "last_update": dataset.get("last_update"),
+    }
+
+
+def collect_statistics(repo: str) -> dict | None:
+    """Reads `statistics.json`, attached to the latest release of the builder by `make export`."""
+    release = github(f"/repos/{repo}/releases/latest") or {}
+    for asset in release.get("assets", []):
+        if asset["name"] == "statistics.json":
+            return fetch(asset["browser_download_url"])
+    return None
+
+
+def collect_dataset_github(repo: str, previous: dict) -> tuple[dict, dict]:
+    history, views = read_traffic(repo, previous.get("traffic") or {"views": {}, "clones": {}})
+    info = github(f"/repos/{repo}") or {}
+    releases = github(f"/repos/{repo}/releases?per_page=100") or []
+    issues = github(f"/search/issues?q=repo:{repo}+is:issue+is:open") or {}
+    commits = github(f"/repos/{repo}/commits?per_page=1") or [{}]
+    stats = {
+        "release_downloads": sum(a["download_count"] for r in releases for a in r.get("assets", [])),
+        "stars": info.get("stargazers_count"),
+        "forks": info.get("forks_count"),
+        "visitors_14d": (views or {}).get("uniques", previous.get("github", {}).get("visitors_14d")),
+        "views_total": sum(d["count"] for d in history.get("views", {}).values()) or None,
+        "clones_total": sum(d["count"] for d in history.get("clones", {}).values()) or None,
+        "traffic_since_at": since_at(history),
+        "open_issues": issues.get("total_count"),
+        "last_commit": commits[0].get("commit", {}).get("committer", {}).get("date"),
+        "details": github_details(repo, info, releases, history) if info.get("private") is False else None,
+    }
+    return stats, history
+
+
+def collect_dataset(config: dict, previous: dict) -> dict:
+    """The figures of the dataset (data.gouv.fr, GitHub, content and the daily traffic), kept in stats-<platform>.json for good: no card."""
+    hub, traffic = collect_dataset_github(config["repo"], previous)
+    return {
+        "data_gouv": collect_data_gouv(config["data_gouv"]),
+        "github": hub,
+        "dataset": collect_statistics(config["repo"]),
+        "traffic": traffic,
+    }
+
+
 def main() -> None:
     config = json.loads(PROJECTS.read_text())
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -545,6 +606,8 @@ def main() -> None:
     if summary:
         (OUT_DIR / f"overview-{PLATFORM}.svg").write_text(summary, encoding="utf-8")
 
+    # The dataset is on GitHub: its figures are collected by the GitHub run, the other one keeps what the file holds.
+    dataset = collect_dataset(config["dataset"], previous.get("dataset_data", {})) if PLATFORM in ("all", "github") else previous.get("dataset_data", {})
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     history = previous.get("history", {})
     history[today] = totals(collected)
@@ -555,6 +618,7 @@ def main() -> None:
                 "totals": totals(collected),
                 "totals_detailed": detailed_totals(collected),
                 "projects": {p["slug"]: {k: p.get(k) for k in ("version", "stars", "forks", "open_issues", "last_activity", "package", "visitors_14d", "views_total", "clones_total", "traffic_since_at", "release_downloads", "last_release_at", "external_contributors", "traffic", "details")} for p in collected},
+                "dataset_data": dataset,
                 "history": history,
             },
             indent=2,
