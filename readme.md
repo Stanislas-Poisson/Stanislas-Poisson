@@ -1,53 +1,42 @@
 # Hi, I'm Stanislas
 
-**Senior Fullstack Developer - Laravel, Vue.js, Docker**, based in Tours (37).
+**I take over the code that nobody wants to touch anymore.**
 
-![Experience][badge-experience]
+Senior fullstack developer, 10+ years of experience. Takeover of undocumented legacy code, performance tuning, database migration, CI/CD.
 
-I take over legacy web platforms that nobody documented and make them faster and safer to change: performance, database migration, CI/CD and quality standards.  
-Operational quickly on an unknown codebase, in autonomy.
+- **+74 %** of time saved: administration page, from 45.4 s to 11.8 s · StimData
+- **+400 ms** saved on every request: cached authentication · Paris Fashion Shops
+- **18 months** without a production incident: after a migration of 200,000+ entries in 11 h · Team Officine
+- **2,000+** automated tests: PHP, JavaScript, Bats and shell · Zairakai
 
-## Availability
-
-| 🟢 Status | Available immediately |
-| :--- | :--- |
-| **Looking for** | Permanent, fixed-term or freelance roles |
-| **Where** | Remote preferred, hybrid or on-site possible<br>Based in Tours (37), housing available in Paris and Normandy<br>Mobility across France |
-| **Contact** | [contact@stanislas-poisson.fr][email] • [LinkedIn][linkedin] • [stanislas-poisson.fr][website] |
-
-## What I focus on
-
-- Taking over legacy code without documentation, in autonomy
-- Performance optimization and database migration
-- **Industrialized environments:** Docker, CI/CD, code quality tooling
-- **Technical mentoring:** GitFlow, standards, onboarding
-- **Applied AI:** Claude Code for delivery, and a personal RAG knowledge base for debugging
-
-### Results
-
-- HTTP response time divided by 4.7 (750 → 160 ms)
-- 200,000+ entries migrated in 11 h
-- 0 production incidents over 18 months
-
-## Tech stack
+Available · permanent contract (open to fixed-term or freelance) · remote or hybrid preferred  
+Available immediately. Remote or hybrid preferred, on-site possible.  
+Remote, anywhere in France · Lodging in Paris, Tours, Évreux and Dreux · open to relocating after the trial period
 
 ![Laravel][badge-laravel] ![Vue.js][badge-vue] ![Docker][badge-docker] ![PHP][badge-php] ![TypeScript][badge-ts] ![JavaScript][badge-js] ![GitLab CI][badge-gitlab-ci] ![MySQL][badge-mysql] ![Redis][badge-redis]
 
 ## What I've built
 
-### Open data and packages
+<details>
+<summary>Open data and packages</summary>
 
-- **[French-Postal-Code][repo-fpc]**: open dataset of the regions, departments, communes and postal codes of France, with one GPS point per postal code and the history of the changes, built from official INSEE, La Poste and BAN data, with automatic SQL, JSON and CSV exports. 87 stars, 19 forks, referenced on data.gouv.fr.
-- **[French-Postal-Code-Package][repo-fpcp]**: Composer package for Laravel and Symfony that ships this data, with models, relations and a command to load it into your database. On [Packagist][packagist-fpc].
-- **[KMark][repo-kmark]**: Markdown parser written in PHP, extending the standard syntax to attach an ID and classes to elements.
-- **[pptx-enigma][repo-pptx]**: PHP tool that extracts the voice-over notes from PPTX files.
+- **[French Postal Code][repo-fpc]**: the regions, departments, communes and postal codes of France, with one GPS point per postal code, rebuilt from official open data.
+- **[French Postal Code Package][repo-fpcp]**: the postal codes of France with a GPS point each, as data, Laravel models and Symfony entities that an address can point to. On [Packagist][packagist-fpc].
+- **[KMark][repo-kmark]**: a Markdown to HTML converter for the original Markdown: an id and CSS classes on any element, the HTML of your choice, safe by default.
+- **[PPTX Enigma][repo-pptx]**: extracts the voice-over texts from the speaker notes of a PowerPoint file and writes the script of each speaker, as text, HTML or PDF.
 
-### Browser extensions
+</details>
 
-- **[job-application-tracker][repo-jat]**: keep the job offers you saw and follow each application. Everything stays in your browser. Vue, Pinia, translated in several languages including right-to-left ones, colour-blind friendly themes.
-- **[devtools-resize-fix][repo-drf]**: fixes a Chromium layout bug when DevTools is docked. 166 installs in 3 months on the Chrome Web Store.
+<details>
+<summary>Browser extensions</summary>
 
-### Zairakai ecosystem
+- **[Job Application Tracker][repo-jat]**: a browser extension that saves the job offers you read, from LinkedIn, France Travail and more, and follows each application.
+- **[DevTools Resize Fix][repo-drf]**: a Chromium extension that fixes the page layout left wrong after a reload while DevTools is docked, by nudging the window. 166 installs in 3 months on the Chrome Web Store.
+
+</details>
+
+<details>
+<summary>Zairakai ecosystem</summary>
 
 Built in the open with live coding on [Twitch][twitch], on [gitlab.com/zairakai][gitlab]:
 
@@ -55,6 +44,8 @@ Built in the open with live coding on [Twitch][twitch], on [gitlab.com/zairakai]
 - Production Docker images (Alpine, multi-stage, non-root) for PHP and Node.js.
 - Shared quality tooling, [js-dev-tools][repo-jsdt] and [php-dev-tools][repo-phpdt]: ESLint, PHPStan, Rector, Pint, Vitest, with the automatic dependency updates, security audits and a registry of packages that must not move yet.
 - A public [handbook][handbook]: code standards, Git rules and policies, also used as a RAG knowledge base.
+
+</details>
 
 ## Stats
 
@@ -87,7 +78,6 @@ Built in the open with live coding on [Twitch][twitch], on [gitlab.com/zairakai]
 
 <!-- Badges - Stack -->
 
-[badge-experience]: https://img.shields.io/badge/Experience-10%2B_years-blue
 [badge-laravel]: https://img.shields.io/badge/Laravel-FF2D20?style=flat&logo=laravel&logoColor=white
 [badge-vue]: https://img.shields.io/badge/Vue.js-4FC08D?style=flat&logo=vuedotjs&logoColor=white
 [badge-docker]: https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white
