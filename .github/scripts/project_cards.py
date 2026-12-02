@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
+# Kept identical to .gitlab/project_cards.py of https://gitlab.com/zairakai/gitlab-profile: change both together.
 """Builds one statistics card per project, an overview card and the history in a JSON file.
 
-The projects are listed in `.github/projects.json`. For each one, the script reads the hosting platform (GitHub
-or GitLab, public data) and the package registry (Packagist or npm), then writes `<slug>.svg` in OUT_DIR. The
-dataset French-Postal-Code gets its own three cards (data.gouv.fr, GitHub and content) from data.gouv.fr and its releases.
+The projects are listed in `.github/projects.json`, with optionally the `name`, `description` and `topics` to show
+(they win over the repository). For each one, the script reads the hosting platform (GitHub
+or GitLab, public data) and the package registry (Packagist or npm), then writes `<slug>.svg` in OUT_DIR.
 
 Environment:
     PLATFORM         github, gitlab or all (default): the projects to build
@@ -11,6 +12,7 @@ Environment:
     GH_TOKEN         GitHub token. Reading the traffic of a repository needs the Administration permission on it
     GITLAB_API_TOKEN GitLab token that can read the group (open issues are hidden without one)
     PROJECTS         path of the project list (default .github/projects.json)
+    LOCAL_ROOT       folder that holds the clones of the repositories: their icon is read there instead of the platform
     GITLAB_MIN_INTERVAL  seconds between two requests to gitlab.com (default 0.8)
 """
 
@@ -29,11 +31,14 @@ from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
 
+import cards_ui as ui
+
 PLATFORM = os.environ.get("PLATFORM", "all")
 OUT_DIR = Path(os.environ.get("OUT_DIR", "assets/projects"))
 GH_TOKEN = os.environ.get("GH_TOKEN", "")
 GITLAB_TOKEN = os.environ.get("GITLAB_API_TOKEN", "")
 PROJECTS = Path(os.environ.get("PROJECTS", ".github/projects.json"))
+LOCAL_ROOT = Path(os.environ["LOCAL_ROOT"]) if os.environ.get("LOCAL_ROOT") else None
 
 # Transient statuses worth retrying: rate limit and server-side errors.
 RETRY_STATUSES = (429, 500, 502, 503, 504)
@@ -43,17 +48,6 @@ MAX_WAIT = 60
 GITLAB_MIN_INTERVAL = float(os.environ.get("GITLAB_MIN_INTERVAL", "0.8"))
 _last_gitlab_call = 0.0
 
-DATA_GOUV_LOGO_URL = "https://www.data.gouv.fr/nuxt_images/favicon.svg"
-GITHUB_ICON = (
-    "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04"
-    "-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.084-.729.084-.729 1.205.084 1.838 "
-    "1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-"
-    "1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 "
-    "2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-"
-    "2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 "
-    "17.592 24 12.297c0-6.627-5.373-12-12-12"
-)
-GITLAB_ICON = "M12 22.4 1.5 14.8l1.6-4.9L6.2 2.4l2.2 6.6h7.2l2.2-6.6 3.1 7.5 1.6 4.9z"
 
 
 def throttle(url: str) -> None:
@@ -66,8 +60,10 @@ def throttle(url: str) -> None:
         _last_gitlab_call = time.monotonic()
 
 
-def fetch(url: str, headers: dict | None = None, *, binary: bool = False):
-    """Returns the decoded JSON (or the raw bytes) of a URL, None when it cannot be read."""
+def fetch(url: str, headers: dict | None = None, *, binary: bool = False, quiet: bool = False):
+    """Returns the decoded JSON (or the raw bytes) of a URL, None when it cannot be read.
+
+    With `quiet`, a 404 is an expected answer (the file is not there) and is not reported."""
     request = urllib.request.Request(url, headers={"User-Agent": "project-cards", **(headers or {})})
     for attempt in range(1, MAX_ATTEMPTS + 1):
         throttle(url)
@@ -80,6 +76,8 @@ def fetch(url: str, headers: dict | None = None, *, binary: bool = False):
                 retry_after = error.headers.get("Retry-After", "")
                 time.sleep(min(int(retry_after) if retry_after.isdigit() else 2**attempt, MAX_WAIT))
                 continue
+            if quiet and error.code == 404:
+                return None
             # The response body of an HTTP error says which permission is missing.
             detail = error.read().decode("utf-8", errors="replace")[:300]
             print(f"warning: cannot read {url}: {error} {detail}", file=sys.stderr)
@@ -96,11 +94,16 @@ def fetch(url: str, headers: dict | None = None, *, binary: bool = False):
         return None
 
 
-def github(path: str):
+def github(path: str, quiet: bool = False):
     headers = {"Accept": "application/vnd.github+json"}
     if GH_TOKEN:
         headers["Authorization"] = f"Bearer {GH_TOKEN}"
-    return fetch(f"https://api.github.com{path}", headers)
+    return fetch(f"https://api.github.com{path}", headers, quiet=quiet)
+
+
+def feature_off(info: dict, feature: str) -> bool:
+    """True when the project turned a feature off (`releases`, `builds`, `merge_requests`): GitLab answers 403 to it."""
+    return info.get(f"{feature}_access_level") == "disabled"
 
 
 def gitlab(path: str):
@@ -291,7 +294,7 @@ def github_details(repo: str, info: dict, releases: list, history: dict | None) 
 def collect_github(project: dict, previous: dict) -> dict:
     repo = project["repo"]
     info = github(f"/repos/{repo}") or {}
-    release = github(f"/repos/{repo}/releases/latest") or {}
+    release = github(f"/repos/{repo}/releases/latest", quiet=True) or {}
     issues = github(f"/search/issues?q=repo:{repo}+is:issue+is:open") or {}
     releases = github(f"/repos/{repo}/releases?per_page=100") or []
     hosted = {
@@ -334,7 +337,8 @@ def gitlab_details(encoded: str, info: dict) -> dict:
     api = f"https://gitlab.com/api/v4/projects/{encoded}"
     headers = {"PRIVATE-TOKEN": GITLAB_TOKEN} if GITLAB_TOKEN else {}
     statistics = (gitlab(f"/projects/{encoded}?statistics=true") or {}).get("statistics") or {}
-    pipeline = (gitlab(f"/projects/{encoded}/pipelines?ref={info.get('default_branch', 'main')}&per_page=1") or [{}]) or [{}]
+    # A project that turned CI off answers 403 to this request: there is nothing to read.
+    pipeline = [{}] if feature_off(info, "builds") else (gitlab(f"/projects/{encoded}/pipelines?ref={info.get('default_branch', 'main')}&per_page=1") or [{}])
     return {
         "id": f"gitlab:{info.get('path_with_namespace')}",
         "description": info.get("description"),
@@ -351,13 +355,13 @@ def gitlab_details(encoded: str, info: dict) -> dict:
             "stars": info.get("star_count"),
             "forks": info.get("forks_count"),
             "open_issues": info.get("open_issues_count"),
-            "open_merge_requests": fetch_total(f"{api}/merge_requests?state=opened&per_page=1", headers),
-            "merged_merge_requests": fetch_total(f"{api}/merge_requests?state=merged&per_page=1", headers),
+            "open_merge_requests": None if feature_off(info, "merge_requests") else fetch_total(f"{api}/merge_requests?state=opened&per_page=1", headers),
+            "merged_merge_requests": None if feature_off(info, "merge_requests") else fetch_total(f"{api}/merge_requests?state=merged&per_page=1", headers),
             "commits": statistics.get("commit_count"),
             "contributors": fetch_total(f"{api}/repository/contributors?per_page=1", headers),
             "branches": fetch_total(f"{api}/repository/branches?per_page=1", headers),
             "tags": fetch_total(f"{api}/repository/tags?per_page=1", headers),
-            "releases": fetch_total(f"{api}/releases?per_page=1", headers),
+            "releases": None if feature_off(info, "releases") else fetch_total(f"{api}/releases?per_page=1", headers),
         },
         "last_pipeline": {"status": pipeline[0].get("status"), "at": pipeline[0].get("updated_at")} if pipeline and pipeline[0] else None,
     }
@@ -366,7 +370,7 @@ def gitlab_details(encoded: str, info: dict) -> dict:
 def collect_gitlab(project: dict) -> dict:
     encoded = urllib.parse.quote(project["repo"], safe="")
     info = gitlab(f"/projects/{encoded}") or {}
-    releases = gitlab(f"/projects/{encoded}/releases?per_page=1") or [{}]
+    releases = [{}] if feature_off(info, "releases") else (gitlab(f"/projects/{encoded}/releases?per_page=1") or [{}])
     tags = gitlab(f"/projects/{encoded}/repository/tags?per_page=1") or [{}]
     return {
         "version": (releases or [{}])[0].get("tag_name") or (tags or [{}])[0].get("name"),
@@ -386,150 +390,83 @@ def collect(project: dict, previous: dict) -> dict:
     return {**project, **hosted, "package": package, "version": package.get("version") or hosted.get("version")}
 
 
-STYLE = """
-  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill:#ffffff; }
-  .title { font-size:15px; font-weight:700; }
-  .value { font-size:20px; font-weight:700; }
-  .label { font-size:11.5px; fill:#ffffff; fill-opacity:.72; }
-  .note  { font-size:11px; fill:#ffffff; fill-opacity:.85; }
-  .tile { fill:#ffffff; fill-opacity:.12; stroke:#ffffff; stroke-opacity:.30; stroke-width:1; }
-  .icon { fill:#ffffff; }
-  .frame { fill:#ffffff; stroke:#ffffff; stroke-opacity:.30; }
-"""
-
-# Dark tinted cards, like the banners of the profile (identity of each owner): GitLab is Zairakai (violet), GitHub is
-# Stanislas-Poisson (blue). Each entry: card gradient (top, bottom), icon tile gradient (start, end).
-THEMES = {
-    "gitlab": ("#2E1450", "#150A26", "#A855F7", "#DB2777"),
-    "github": ("#10245A", "#08122F", "#3B82F6", "#1D4ED8"),
-}
+# Where the icon of a repository can be (the knowledge base names the first one, the others are the existing places).
+# Where a repository keeps its icon: `assets/` for most, `resources/images/` for the Laravel applications.
+ICON_PATHS = ("assets/icon.svg", "assets/svg/logo.svg", "store-assets/svg/logo.svg", "resources/images/icon.svg")
 
 
-def tile(x: int, y: int, value: str, label: str) -> str:
-    return (
-        f'<rect x="{x}" y="{y}" width="120" height="62" rx="8" class="tile"/>'
-        f'<text x="{x + 14}" y="{y + 30}" class="value">{escape(value)}</text>'
-        f'<text x="{x + 14}" y="{y + 48}" class="label">{escape(label)}</text>'
-    )
+def local_dir(root: Path, repo: str) -> Path | None:
+    """Clone of `owner/name` or `group/sub-group/name` under root: the folder of a sub-group is named like it, whatever the case."""
+    parts = repo.split("/")[1:]
+    if len(parts) == 1:
+        return root / parts[0] if (root / parts[0]).is_dir() else None
+    folder = next((p for p in root.iterdir() if p.is_dir() and p.name.lower() == parts[0].lower()), None)
+    return folder / parts[1] if folder and (folder / parts[1]).is_dir() else None
 
 
-def tiles(x: int, items: list[tuple[str, str]]) -> str:
-    return "".join(
-        tile(x + 20 + (index % 3) * 128, 62 + (index // 3) * 70, value, label) for index, (value, label) in enumerate(items)
-    )
+def local_icon(repo: str) -> str | None:
+    """The icon read from the clone of the repository, None when there is no clone or no icon in it."""
+    directory = local_dir(LOCAL_ROOT, repo) if LOCAL_ROOT else None
+    for path in ICON_PATHS:
+        file = directory / path if directory else None
+        if file and file.is_file() and file.read_bytes().lstrip().startswith((b"<svg", b"<?xml")):
+            return data_uri(file.read_bytes(), "image/svg+xml")
+    return None
 
 
-def panel(x: int, title: str, icon: str, body: str, note: str, height: int = 238) -> str:
-    return (
-        f'<rect x="{x}" y="0" width="408" height="{height}" rx="16" fill="url(#card-bg)"/>'
-        f'<g clip-path="url(#card-clip)"><ellipse cx="{x + 204}" cy="-70" rx="260" ry="120" fill="#fff" fill-opacity=".09"/></g>'
-        f'<rect x="{x + 1}" y="1" width="406" height="{height - 2}" rx="15" fill="none" stroke="#94A3B8" stroke-opacity=".55" stroke-width="2"/>'
-        f'{icon}<text x="{x + 56}" y="35" class="title">{escape(title)}</text>{body}'
-        + (f'<text x="{x + 20}" y="{height - 20}" class="note">{escape(note)}</text>' if note else "")
-    )
+def repo_icon(platform: str, repo: str, branch: str = "main") -> str | None:
+    """The icon of a repository as a data URI, None when it has none (the card then shows the logo of the platform)."""
+    if icon := local_icon(repo):
+        return icon
+    # With a clone at hand and no icon in it, there is none to fetch.
+    if LOCAL_ROOT and local_dir(LOCAL_ROOT, repo):
+        return None
+    for path in ICON_PATHS:
+        headers = {}
+        if platform == "github":
+            url = f"https://raw.githubusercontent.com/{repo}/{branch}/{path}"
+        elif GITLAB_TOKEN:
+            # The API with a token has a higher limit than the public raw route, which answers 429 per address.
+            url = f"https://gitlab.com/api/v4/projects/{urllib.parse.quote(repo, safe='')}/repository/files/{urllib.parse.quote(path, safe='')}/raw?ref={branch}"
+            headers = {"PRIVATE-TOKEN": GITLAB_TOKEN}
+        else:
+            url = f"https://gitlab.com/{repo}/-/raw/{branch}/{path}"
+        content = fetch(url, headers, binary=True, quiet=True)
+        if content and content.lstrip().startswith((b"<svg", b"<?xml")):
+            return data_uri(content, "image/svg+xml")
+    return None
 
 
-def svg(width: int, label: str, content: str, height: int = 238, platform: str = "github") -> str:
-    top, bottom, start, end = THEMES[platform]
-    defs = (
-        f'<defs><linearGradient id="card-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/><stop offset="1" stop-color="{bottom}"/></linearGradient>'
-        f'<linearGradient id="icon-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{start}"/><stop offset="1" stop-color="{end}"/></linearGradient>'
-        f'<clipPath id="card-clip"><rect x="0" y="0" width="{width}" height="{height}" rx="16"/></clipPath></defs>'
-    )
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 {width + 2} {height + 2}" width="{width + 2}" height="{height + 2}" '
-        f'role="img" aria-label="{escape(label)}"><style>{STYLE}</style>{defs}{content}</svg>\n'
-    )
+def platform_glyph(platform: str) -> str:
+    return ui.GITHUB_ICON if platform == "github" else ui.GITLAB_ICON
 
 
-def icon_tile(glyph: str) -> str:
-    """The glyph in white on a rounded gradient tile, as the icons of the repositories."""
-    return (
-        '<rect x="16" y="12" width="34" height="34" rx="9" fill="url(#icon-bg)"/>'
-        '<rect x="16.5" y="12.5" width="33" height="33" rx="8.5" fill="none" stroke="#fff" stroke-opacity=".22"/>'
-        f"{glyph}"
-    )
-
-
-def platform_icon(platform: str) -> str:
-    path = GITHUB_ICON if platform == "github" else GITLAB_ICON
-    return icon_tile(f'<g transform="translate(22.2 18.2) scale(.9)"><path class="icon" d="{path}"/></g>')
-
-
-MAX_TILES = 6
-# Colors of GitHub for the usual languages.
-LANGUAGE_COLORS = {
-    "PHP": "#4f5d95", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Vue": "#41b883", "SCSS": "#c6538c",
-    "CSS": "#563d7c", "HTML": "#e34c26", "Shell": "#89e051", "Makefile": "#427819", "Blade": "#f7523f",
-    "Dockerfile": "#384d54", "Python": "#3572a5",
-}
-FALLBACK_LANGUAGE_COLOR = "#8b949e"
-
-
-def project_tiles(data: dict) -> list[tuple[str, str]]:
-    """The figures worth showing, in order of interest: a figure that says nothing (zero, unknown) is left out."""
-    package = data["package"]
-    details = data.get("details") or {}
-    counts = details.get("counts") or {}
-    monthly = package.get("monthly") or 0
-    stars = data.get("stars") if data.get("stars") is not None else package.get("stars")
-    created = details.get("created_at")
-    old = created and (datetime.now(timezone.utc) - datetime.fromisoformat(created.replace("Z", "+00:00"))).days > 3 * 365
-    candidates = [
-        (data.get("version"), "latest version"),
-        (month_year(data["last_release_at"]) if data.get("last_release_at") else None, "last release"),
-        (compact(monthly) if monthly > 0 else None, "downloads / month"),
-        (compact(package["total"]) if (package.get("total") or 0) > monthly else None, package.get("total_label", "downloads (total)")),
-        (compact(data["release_downloads"]) if (data.get("release_downloads") or 0) > 0 else None, "release downloads"),
-        (compact(package["details"]["dependents"]) if ((package.get("details") or {}).get("dependents") or 0) > 0 else None, "dependents"),
-        (compact(stars) if (stars or 0) > 0 else None, "stars"),
-        (compact(data["forks"]) if (data.get("forks") or 0) > 0 else None, "forks"),
-        (compact(data["external_contributors"]) if (data.get("external_contributors") or 0) > 0 else None, "contributors"),
-        (compact(data["open_issues"]) if (data.get("open_issues") or 0) > 0 else None, "open issues"),
-        (compact(data["visitors_14d"]) if (data.get("visitors_14d") or 0) >= 10 else None, "visitors / 14 days"),
-        (created[:4] if old else None, "since"),
-    ]
-    return [(value, label) for value, label in candidates if value][:MAX_TILES]
-
-
-def languages_bar(x: int, y: int, languages: dict) -> str:
-    """A thin bar of the main languages, with the three first named under it."""
-    top = [(name, entry["percent"]) for name, entry in list(languages.items())[:3]]
-    rest = round(100 - sum(percent for _, percent in top), 1)
-    segments = top + ([("Other", rest)] if rest >= 0.5 else [])
-    width, offset, bar, legend = 368, 0.0, "", ""
-    for name, percent in segments:
-        color = LANGUAGE_COLORS.get(name, FALLBACK_LANGUAGE_COLOR)
-        size = width * percent / 100
-        bar += f'<rect x="{x + offset:.1f}" y="{y}" width="{size:.1f}" height="6" fill="{color}"/>'
-        offset += size
-    cursor = x
-    for name, percent in top:
-        label = f"{name} {round(percent, 1):g}%"
-        legend += (
-            f'<circle cx="{cursor + 4}" cy="{y + 18}" r="4" fill="{LANGUAGE_COLORS.get(name, FALLBACK_LANGUAGE_COLOR)}"/>'
-            f'<text x="{cursor + 14}" y="{y + 22}" class="note">{escape(label)}</text>'
-        )
-        cursor += 34 + len(label) * 6.3
-    return f'<clipPath id="bar"><rect x="{x}" y="{y}" width="{width}" height="6" rx="3"/></clipPath><g clip-path="url(#bar)">{bar}</g>{legend}'
+def repo_icon_svg(platform: str, repo: str, branch: str = "main") -> str:
+    """The icon of the repository, or the logo of the platform on a tile when it has none yet."""
+    uri = repo_icon(platform, repo, branch)
+    return ui.image_icon(uri) if uri else ui.glyph_tile(platform_glyph(platform))
 
 
 def project_card(data: dict) -> str:
-    items = project_tiles(data)
-    rows = max(1, -(-len(items) // 3))
-    languages = (data.get("details") or {}).get("languages")
-    package = data["package"]
-    if languages:
-        height = 104 + 70 * rows
-        body = tiles(0, items) + languages_bar(20, 68 + 70 * rows, languages)
-        note = ""
-    else:
-        height = 98 + 70 * rows
-        body = tiles(0, items)
-        host = "GitHub" if data["platform"] == "github" else "GitLab"
-        names = {"packagist": "Packagist", "npm": "npm"}
-        note = host + (f" and {names[data['registry'].split(':')[0]]}" if package else "") + ", public figures."
-    return svg(408, f"Statistics of {data['name']}", panel(0, data["name"], platform_icon(data["platform"]), body, note, height), height, data["platform"])
+    """Logo and name, the description, the topics as pills, the languages, then the version and the dates."""
+    platform, details = data["platform"], data.get("details") or {}
+    glyph = platform_glyph(platform)
+    uri = repo_icon(platform, data["repo"], details.get("default_branch") or "main")
+    content = ui.header(ui.image_icon(uri) if uri else ui.glyph_tile(glyph), data["name"], ui.corner(glyph) if uri else "")
+    # What the project list says wins over the repository; GitLab descriptions end with "Docs: URL", a link and not a text.
+    rows = ui.wrap(re.sub(r"\s*Docs:.*$", "", data.get("description") or details.get("description") or "").strip())
+    content += ui.text_block(rows)
+    languages = {name.lower() for name in (details.get("languages") or {})}
+    topics = data.get("topics") or [topic for topic in details.get("topics", []) if topic.lower() not in languages]
+    content += ui.pills(topics, 214 + 44 * (max(len(rows), 1) - 1) + 30)
+    content += ui.languages_bar([(name, entry["percent"]) for name, entry in (details.get("languages") or {}).items()])
+    candidates = [
+        (data.get("version"), "latest version"),
+        (month_year(data["last_release_at"]) if data.get("last_release_at") else None, "last release"),
+        (month_year(data["last_activity"]) if data.get("last_activity") else None, "last activity"),
+    ]
+    content += ui.tiles([(value, label) for value, label in candidates if value])
+    return ui.frame(platform, f"Statistics of {data['name']}", content)
 
 
 def totals(collected: list[dict]) -> dict:
@@ -556,7 +493,8 @@ def detailed_totals(collected: list[dict]) -> dict:
             sums[key] = sums.get(key, 0) + (value or 0)
         for name, entry in (details.get("languages") or {}).items():
             any_bytes = any_bytes or "bytes" in entry
-            languages[name] = languages.get(name, 0) + (entry.get("bytes") or entry.get("percent") or 0)
+            # Bytes on GitHub; a share of the repository on GitLab, so it counts for the size of the repository.
+            languages[name] = languages.get(name, 0) + (entry.get("bytes") or (entry.get("percent") or 0) * (details.get("size_kb") or 1))
     return {
         "projects": len(collected),
         "counts": sums,
@@ -568,149 +506,25 @@ def detailed_totals(collected: list[dict]) -> dict:
     }
 
 
-def overview_card(collected: list[dict], title: str, platform: str) -> str:
+def overview_card(collected: list[dict], title: str, platform: str, icon: str, extra: tuple[tuple[int, str], ...] = ()) -> str | None:
+    """One card for a set of projects: the languages, then at most three figures, the first of this list that are not zero.
+
+    The same list on every platform: downloads of the month, `extra` (for instance Docker pulls), published packages, stars,
+    number of projects. Without at least two figures there is nothing worth a card and None is returned."""
     sums = totals(collected)
-    items = [
-        (str(sums["projects"]), "projects"),
-        (str(sums["packages"]), "published packages"),
-        (compact(sums["downloads_month"]), "downloads / month"),
-        (compact(sums["downloads_total"] + sums["release_downloads"]), "downloads (total)"),
-        (compact(sums["stars"]), "stars"),
-        (compact(sums["open_issues"]), "open issues"),
-    ]
-    return svg(408, title, panel(0, title, platform_icon(platform), tiles(0, items), "Sum of the cards of this page."), platform=platform)
-
-
-def collect_data_gouv(dataset_id: str) -> dict:
-    dataset = fetch(f"https://www.data.gouv.fr/api/1/datasets/{dataset_id}/") or {}
-    metrics = dataset.get("metrics", {})
-    quality = dataset.get("quality", {}).get("score")
-    views_by_format: dict[str, int] = {}
-    for resource in dataset.get("resources", []):
-        name = resource.get("format")
-        if name:
-            views_by_format[name] = views_by_format.get(name, 0) + (resource.get("metrics", {}).get("views") or 0)
-    return {
-        "views_by_format": views_by_format,
-        "downloads": metrics.get("resources_downloads"),
-        "views": metrics.get("views"),
-        "reuses": metrics.get("reuses"),
-        "discussions": metrics.get("discussions_open"),
-        "quality": None if quality is None else round(quality * 100),
-        "last_update": dataset.get("last_update"),
-    }
-
-
-def collect_statistics(repo: str) -> dict | None:
-    """Reads `statistics.json`, attached to the latest release of the builder by `make export`."""
-    release = github(f"/repos/{repo}/releases/latest") or {}
-    for asset in release.get("assets", []):
-        if asset["name"] == "statistics.json":
-            return fetch(asset["browser_download_url"])
-    return None
-
-
-def collect_dataset_github(repo: str, previous: dict) -> tuple[dict, dict]:
-    history, views = read_traffic(repo, previous.get("traffic") or {"views": {}, "clones": {}})
-    info = github(f"/repos/{repo}") or {}
-    releases = github(f"/repos/{repo}/releases?per_page=100") or []
-    issues = github(f"/search/issues?q=repo:{repo}+is:issue+is:open") or {}
-    commits = github(f"/repos/{repo}/commits?per_page=1") or [{}]
-    stats = {
-        "release_downloads": sum(a["download_count"] for r in releases for a in r.get("assets", [])),
-        "stars": info.get("stargazers_count"),
-        "forks": info.get("forks_count"),
-        "visitors_14d": (views or {}).get("uniques", previous.get("github", {}).get("visitors_14d")),
-        "views_total": sum(d["count"] for d in history.get("views", {}).values()) or None,
-        "clones_total": sum(d["count"] for d in history.get("clones", {}).values()) or None,
-        "traffic_since_at": since_at(history),
-        "open_issues": issues.get("total_count"),
-        "last_commit": commits[0].get("commit", {}).get("committer", {}).get("date"),
-        "details": github_details(repo, info, releases, history) if info.get("private") is False else None,
-    }
-    return stats, history
-
-
-def worth_showing(candidates: list[tuple[str | None, str]]) -> list[tuple[str, str]]:
-    """Keeps the figures that say something, at most MAX_TILES."""
-    return [(value, label) for value, label in candidates if value][:MAX_TILES]
-
-
-def single_card(title: str, label: str, icon: str, items: list[tuple[str, str]], note: str = "") -> str:
-    rows = max(1, -(-len(items) // 3))
-    height = (98 if note else 70) + 70 * rows
-    return svg(408, label, panel(0, title, icon, tiles(0, items), note, height), height)
-
-
-def data_gouv_card(data_gouv: dict, logo: bytes | None) -> str:
-    logo_icon = (
-        '<rect x="19.5" y="15.5" width="27" height="27" rx="6.5" class="frame"/>'
-        '<clipPath id="logo"><rect x="20" y="16" width="26" height="26" rx="6"/></clipPath>'
-        f'<image x="20" y="16" width="26" height="26" clip-path="url(#logo)" href="{data_uri(logo, "image/svg+xml")}"/>'
-        if logo
-        else ""
-    )
-    quality = data_gouv["quality"]
-    items = worth_showing([
-        (compact(data_gouv["downloads"]) if (data_gouv["downloads"] or 0) > 0 else None, "downloads"),
-        (compact(data_gouv["views"]) if (data_gouv["views"] or 0) > 0 else None, "views"),
-        (compact(data_gouv["reuses"]) if (data_gouv["reuses"] or 0) > 0 else None, "reuses"),
-        (compact(data_gouv["discussions"]) if (data_gouv["discussions"] or 0) > 0 else None, "open discussions"),
-        (None if quality is None else f"{quality}%", "metadata quality"),
-        (month_year(data_gouv["last_update"]) if data_gouv["last_update"] else None, "last update"),
-    ])
-    return single_card("data.gouv.fr", "Statistics of the dataset on data.gouv.fr", logo_icon, items)
-
-
-def github_card(hub: dict) -> str:
-    items = worth_showing([
-        (compact(hub["release_downloads"]) if (hub["release_downloads"] or 0) > 0 else None, "release downloads"),
-        (compact(hub["stars"]) if (hub.get("stars") or 0) > 0 else None, "stars"),
-        (compact(hub["forks"]) if (hub.get("forks") or 0) > 0 else None, "forks"),
-        (compact(hub["visitors_14d"]) if (hub["visitors_14d"] or 0) >= 10 else None, "visitors (14 days)"),
-        (compact(hub["views_total"]) if (hub["views_total"] or 0) > 0 else None, "repository views"),
-        (compact(hub["open_issues"]) if (hub["open_issues"] or 0) > 0 else None, "open issues"),
-        (month_year(hub["last_commit"]) if hub["last_commit"] else None, "last commit"),
-    ])
-    return single_card("GitHub", "Statistics of the dataset repository on GitHub", platform_icon("github"), items)
-
-
-def content_card(dataset: dict | None) -> str:
-    box_icon = icon_tile(
-        '<g transform="translate(22.2 18.2) scale(.9)"><path class="icon" '
-        'd="M12 1 3 5.5v9L12 19l9-4.5v-9zm0 2.2 5.9 2.9L12 9 6.1 6.1zM5 7.7l6 3v6.5l-6-3zm14 0v6.5l-6 3v-6.5z"/></g>'
-    )
-    labels = ("regions", "departments", "communes", "postal entries", "code successions", "BAN points")
-    if dataset:
-        by_source = dataset.get("cities_by_source", {})
-        total = sum(by_source.values()) or 1
-        items = [
-            (compact(dataset.get("regions")), labels[0]),
-            (compact(dataset.get("departments")), labels[1]),
-            (compact(dataset.get("communes")), labels[2]),
-            (compact(dataset.get("cities")), labels[3]),
-            (compact(dataset.get("successions")), labels[4]),
-            (f"{round(100 * by_source.get('ban', 0) / total)}%", labels[5]),
-        ]
-        note = f"INSEE COG {dataset.get('cog_vintage') or '?'}, La Poste {dataset.get('laposte_version') or '?'}."
-    else:
-        items = [("–", label) for label in labels]
-        note = "Figures appear with the next release."
-    return single_card("Dataset", "Content of the dataset", box_icon, items, note)
-
-
-def write_dataset(config: dict, previous: dict) -> dict:
-    data_gouv = collect_data_gouv(config["data_gouv"])
-    hub, traffic = collect_dataset_github(config["repo"], previous)
-    logo = fetch(DATA_GOUV_LOGO_URL, binary=True)
-    dataset = collect_statistics(config["repo"])
-    slug = config["slug"]
-    (OUT_DIR / f"{slug}-datagouv.svg").write_text(data_gouv_card(data_gouv, logo), encoding="utf-8")
-    (OUT_DIR / f"{slug}-github.svg").write_text(github_card(hub), encoding="utf-8")
-    (OUT_DIR / f"{slug}-dataset.svg").write_text(content_card(dataset), encoding="utf-8")
-    # The two wide cards of the former layout.
-    (OUT_DIR / f"{slug}-usage.svg").unlink(missing_ok=True)
-    return {"data_gouv": data_gouv, "github": hub, "dataset": dataset, "traffic": traffic}
+    candidates = [(sums["downloads_month"], "downloads / month"), *extra, (sums["packages"], "published packages"), (sums["stars"], "stars"), (sums["projects"], "projects")]
+    items = [(compact(number), label) for number, label in candidates if number][:3]
+    if len(items) < 2:
+        return None
+    ranked = [(name, entry["percent"]) for name, entry in detailed_totals(collected)["languages"].items()]
+    rest = sum(percent for _, percent in ranked[7:])
+    languages = ranked[:7] + ([("Other", rest)] if rest >= 0.05 else [])
+    place = "of this profile on GitHub" if platform == "github" else "of the group on GitLab"
+    noun = "repositories" if platform == "github" else "projects"
+    content = ui.header(icon, title, ui.corner(platform_glyph(platform)))
+    content += f'<text x="{ui.MARGIN}" y="224" font-size="34" fill-opacity=".85">{sums["projects"]} {noun} {place}</text>'
+    content += ui.languages_bar(languages, y=300, rows=2) + ui.tiles(items, y=464, height=118, value_size=46, label_size=26)
+    return ui.frame(platform, f"{title}, {sums['projects']} {noun}: " + ", ".join(f"{label} {value}" for value, label in items), content)
 
 
 def main() -> None:
@@ -724,11 +538,13 @@ def main() -> None:
     for data in collected:
         (OUT_DIR / f"{data['slug']}.svg").write_text(project_card(data), encoding="utf-8")
 
-    title = {"github": "GitHub projects", "gitlab": "GitLab projects"}.get(PLATFORM, "All projects")
     overview = "github" if PLATFORM != "gitlab" else "gitlab"
-    (OUT_DIR / f"overview-{PLATFORM}.svg").write_text(overview_card(collected, title, overview), encoding="utf-8")
+    # The subject of the card is the owner of the profile, with the icon of its profile repository.
+    owner, profile_repo = (config["github_owner"], f"{config['github_owner']}/{config['github_owner']}") if overview == "github" else (config["gitlab_group"].capitalize(), f"{config['gitlab_group']}/gitlab-profile")
+    summary = overview_card(collected, owner, overview, repo_icon_svg(overview, profile_repo))
+    if summary:
+        (OUT_DIR / f"overview-{PLATFORM}.svg").write_text(summary, encoding="utf-8")
 
-    result = {"dataset": write_dataset(config["dataset"], previous.get("dataset_data", {}))} if PLATFORM in ("all", "github") else {}
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     history = previous.get("history", {})
     history[today] = totals(collected)
@@ -739,7 +555,6 @@ def main() -> None:
                 "totals": totals(collected),
                 "totals_detailed": detailed_totals(collected),
                 "projects": {p["slug"]: {k: p.get(k) for k in ("version", "stars", "forks", "open_issues", "last_activity", "package", "visitors_14d", "views_total", "clones_total", "traffic_since_at", "release_downloads", "last_release_at", "external_contributors", "traffic", "details")} for p in collected},
-                "dataset_data": result.get("dataset", previous.get("dataset_data", {})),
                 "history": history,
             },
             indent=2,

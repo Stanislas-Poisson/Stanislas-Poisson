@@ -1,5 +1,5 @@
 """
-Generates two SVG cards (assets/stats.svg, assets/top-langs.svg) and a JSON
+Collects the profile data and writes a JSON
 file (assets/stats.json) for the profile README and for
 stanislas-poisson.fr, using only the GitHub REST API.
 
@@ -300,18 +300,7 @@ def main():
     lang_totals = language_totals(repos)
     top_langs = bucket_top_n_with_rest(lang_totals, top_n=TOP_LANGUAGES)
 
-    height = card_height(top_langs)
-    rows = [
-        ("Repos", str(profile["public_repos"])),
-        ("Gists", str(profile["public_gists"])),
-        ("Stars", format_count(star_total)),
-        ("Followers", str(profile["followers"])),
-    ]
-    with open("assets/stats.svg", "w", encoding="utf-8") as f:
-        f.write(render_stats_svg(f"{USERNAME} \u00b7 GitHub", rows, height, generated_at))
-
-    with open("assets/top-langs.svg", "w", encoding="utf-8") as f:
-        f.write(render_langs_svg(top_langs, height, generated_at, "Most used languages (public repos)"))
+    # The cards are drawn by project_cards.py: here only the data is kept.
 
     stats_json = {
         "generated_at": generated_at,
