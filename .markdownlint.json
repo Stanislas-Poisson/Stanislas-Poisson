@@ -1,0 +1,13 @@
+{
+    "default": true,
+    "MD010": false,
+    "MD013": false,
+    "MD024": {
+        "siblings_only": true
+    },
+    "MD033": {
+        "allowed_elements": ["details", "summary", "kbd", "br", "img", "a", "p"]
+    },
+    "MD038": false,
+    "MD041": false
+}
