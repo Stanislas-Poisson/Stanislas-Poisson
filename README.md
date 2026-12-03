@@ -17,18 +17,18 @@ Remote, anywhere in France · Lodging in Paris, Tours, Évreux and Dreux · open
 
 ## Stats
 
-<p style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 8px; max-width: 888px; margin: 0 auto;">
-  <img src="assets/projects/overview-github.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Stanislas-Poisson on GitHub: languages and key figures" />
-  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/projects/overview-gitlab.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Zairakai on GitLab: languages and key figures" />
+<p>
+  <img src="assets/projects/overview-github.svg" width="420" alt="Stanislas-Poisson on GitHub: languages and key figures" />
+  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/projects/overview-gitlab.svg" width="420" alt="Zairakai on GitLab: languages and key figures" />
 </p>
 
 <details>
 <summary>Show the activity charts</summary>
 
-<p style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 8px; max-width: 888px; margin: 0 auto;">
-  <img src="assets/charts/all/activity.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Activity of Stanislas-Poisson on GitHub" />
-  <img src="assets/charts/all/punch-card.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Punch card of Stanislas-Poisson on GitHub" />
-  <img src="assets/charts/all/releases.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Releases of Stanislas-Poisson on GitHub" />
+<p>
+  <img src="assets/charts/all/activity.svg" width="420" alt="Activity of Stanislas-Poisson on GitHub" />
+  <img src="assets/charts/all/punch-card.svg" width="420" alt="Punch card of Stanislas-Poisson on GitHub" />
+  <img src="assets/charts/all/releases.svg" width="420" alt="Releases of Stanislas-Poisson on GitHub" />
 </p>
 
 </details>
