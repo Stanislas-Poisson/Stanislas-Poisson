@@ -2,49 +2,49 @@
   "dataset_data": {
     "data_gouv": {
       "discussions": 0,
-      "downloads": 12214,
-      "last_update": "2026-11-23T16:28:05.038000+00:00",
-      "quality": 89,
+      "downloads": 12260,
+      "last_update": "2026-12-07T17:38:20.151000+00:00",
+      "quality": 100,
       "reuses": 3,
-      "views": 53156,
+      "views": 53574,
       "views_by_format": {
-        "csv": 476,
+        "csv": 502,
         "json": 44,
-        "txt": 52,
-        "zip": 252
+        "txt": 54,
+        "zip": 264
       }
     },
     "dataset": {
-      "built_at": "2026-11-23T16:27:27Z",
+      "built_at": "2026-12-07T17:37:22Z",
       "cities": 35510,
       "cities_by_source": {
-        "ban": 35295,
+        "ban": 35296,
         "commune_centre": 36,
-        "nominatim": 179
+        "nominatim": 178
       },
       "cog_vintage": "2026",
       "communes": 35015,
       "departments": 110,
-      "generated_at": "2026-11-23",
-      "laposte_version": "2026-11",
+      "generated_at": "2026-12-07",
+      "laposte_version": "2026-12",
       "regions": 18,
       "successions": 8480
     },
     "github": {
-      "clones_total": 2403,
+      "clones_total": 2578,
       "details": {
         "community_health_percent": 100,
         "counts": {
-          "branches": 8,
+          "branches": 9,
           "commits": 198,
           "contributors": 3,
           "forks": 18,
-          "open_issues_and_prs": 7,
-          "open_pull_requests": 5,
-          "pull_requests": 116,
-          "releases": 13,
-          "stars": 87,
-          "tags": 13,
+          "open_issues_and_prs": 8,
+          "open_pull_requests": 6,
+          "pull_requests": 117,
+          "releases": 14,
+          "stars": 88,
+          "tags": 14,
           "watchers": 4
         },
         "created_at": "2017-12-02T14:11:59Z",
@@ -70,17 +70,55 @@
           }
         },
         "license": "MIT",
-        "pushed_at": "2026-11-29T13:53:04Z",
+        "pushed_at": "2026-12-07T17:37:47Z",
         "releases": [
           {
             "assets": [
               {
-                "downloads": 36,
+                "downloads": 0,
+                "name": "french-postal-code-4.1.5-csv.zip",
+                "size": 2145321
+              },
+              {
+                "downloads": 0,
+                "name": "french-postal-code-4.1.5-json.zip",
+                "size": 2562421
+              },
+              {
+                "downloads": 0,
+                "name": "french-postal-code-4.1.5-package.zip",
+                "size": 1882629
+              },
+              {
+                "downloads": 0,
+                "name": "french-postal-code-4.1.5-sql.zip",
+                "size": 1964101
+              },
+              {
+                "downloads": 0,
+                "name": "SHA256SUMS",
+                "size": 483
+              },
+              {
+                "downloads": 0,
+                "name": "statistics.json",
+                "size": 360
+              }
+            ],
+            "downloads": 0,
+            "prerelease": false,
+            "published_at": "2026-12-07T17:37:36Z",
+            "tag": "4.1.5"
+          },
+          {
+            "assets": [
+              {
+                "downloads": 47,
                 "name": "french-postal-code-4.1.4-csv.zip",
                 "size": 2145392
               },
               {
-                "downloads": 15,
+                "downloads": 28,
                 "name": "french-postal-code-4.1.4-json.zip",
                 "size": 2562480
               },
@@ -90,22 +128,22 @@
                 "size": 1882706
               },
               {
-                "downloads": 15,
+                "downloads": 26,
                 "name": "french-postal-code-4.1.4-sql.zip",
                 "size": 1964167
               },
               {
-                "downloads": 21,
+                "downloads": 34,
                 "name": "SHA256SUMS",
                 "size": 483
               },
               {
-                "downloads": 35,
+                "downloads": 54,
                 "name": "statistics.json",
                 "size": 360
               }
             ],
-            "downloads": 126,
+            "downloads": 193,
             "prerelease": false,
             "published_at": "2026-11-23T16:27:40Z",
             "tag": "4.1.4"
@@ -113,37 +151,37 @@
           {
             "assets": [
               {
-                "downloads": 72,
+                "downloads": 73,
                 "name": "french-postal-code-4.1.3-csv.zip",
                 "size": 2145243
               },
               {
-                "downloads": 31,
+                "downloads": 32,
                 "name": "french-postal-code-4.1.3-json.zip",
                 "size": 2562560
               },
               {
-                "downloads": 5,
+                "downloads": 6,
                 "name": "french-postal-code-4.1.3-package.zip",
                 "size": 1882756
               },
               {
-                "downloads": 34,
+                "downloads": 35,
                 "name": "french-postal-code-4.1.3-sql.zip",
                 "size": 1964210
               },
               {
-                "downloads": 41,
+                "downloads": 42,
                 "name": "SHA256SUMS",
                 "size": 483
               },
               {
-                "downloads": 46,
+                "downloads": 47,
                 "name": "statistics.json",
                 "size": 360
               }
             ],
-            "downloads": 229,
+            "downloads": 235,
             "prerelease": false,
             "published_at": "2026-11-09T14:19:31Z",
             "tag": "4.1.3"
@@ -176,12 +214,12 @@
                 "size": 483
               },
               {
-                "downloads": 101,
+                "downloads": 102,
                 "name": "statistics.json",
                 "size": 360
               }
             ],
-            "downloads": 398,
+            "downloads": 399,
             "prerelease": false,
             "published_at": "2026-10-09T13:49:21Z",
             "tag": "4.1.2"
@@ -209,17 +247,17 @@
                 "size": 1964322
               },
               {
-                "downloads": 10,
+                "downloads": 11,
                 "name": "SHA256SUMS",
                 "size": 483
               },
               {
-                "downloads": 15,
+                "downloads": 16,
                 "name": "statistics.json",
                 "size": 320
               }
             ],
-            "downloads": 69,
+            "downloads": 71,
             "prerelease": false,
             "published_at": "2026-10-08T15:29:02Z",
             "tag": "4.1.1"
@@ -252,12 +290,12 @@
                 "size": 483
               },
               {
-                "downloads": 34,
+                "downloads": 35,
                 "name": "statistics.json",
                 "size": 320
               }
             ],
-            "downloads": 155,
+            "downloads": 156,
             "prerelease": false,
             "published_at": "2026-10-02T15:09:46Z",
             "tag": "4.0.0"
@@ -265,37 +303,37 @@
           {
             "assets": [
               {
-                "downloads": 100,
+                "downloads": 101,
                 "name": "French-zip-code-3.0.0-CSV.tar.gz",
                 "size": 1179192
               },
               {
-                "downloads": 314,
+                "downloads": 315,
                 "name": "French-zip-code-3.0.0-CSV.zip",
                 "size": 1178997
               },
               {
-                "downloads": 144,
+                "downloads": 145,
                 "name": "French-zip-code-3.0.0-JSON.tar.gz",
                 "size": 1397310
               },
               {
-                "downloads": 230,
+                "downloads": 231,
                 "name": "French-zip-code-3.0.0-JSON.zip",
                 "size": 1396803
               },
               {
-                "downloads": 142,
+                "downloads": 143,
                 "name": "French-zip-code-3.0.0-SQL.tar.gz",
                 "size": 1252861
               },
               {
-                "downloads": 248,
+                "downloads": 249,
                 "name": "French-zip-code-3.0.0-SQL.zip",
                 "size": 1253284
               }
             ],
-            "downloads": 1178,
+            "downloads": 1184,
             "prerelease": false,
             "published_at": "2018-07-05T12:17:30Z",
             "tag": "3.0.0"
@@ -303,17 +341,17 @@
           {
             "assets": [
               {
-                "downloads": 30,
+                "downloads": 31,
                 "name": "French-zip-code-2.0.0.tar.gz",
                 "size": 3794433
               },
               {
-                "downloads": 66,
+                "downloads": 67,
                 "name": "French-zip-code-2.0.0.zip",
                 "size": 3795094
               }
             ],
-            "downloads": 96,
+            "downloads": 98,
             "prerelease": false,
             "published_at": "2018-06-19T09:27:46Z",
             "tag": "2.0.0"
@@ -361,7 +399,7 @@
             "tag": "1.0"
           }
         ],
-        "size_kb": 11297,
+        "size_kb": 11361,
         "topics": [
           "communes",
           "csv",
@@ -378,33 +416,27 @@
         "traffic": {
           "paths": [
             {
-              "count": 20,
+              "count": 16,
               "path": "/Stanislas-Poisson/French-Postal-Code",
               "title": "Overview",
-              "uniques": 17
+              "uniques": 16
             },
             {
-              "count": 3,
-              "path": "/Stanislas-Poisson/French-Postal-Code/pulls",
-              "title": "/pulls",
+              "count": 4,
+              "path": "/Stanislas-Poisson/French-Postal-Code/issues",
+              "title": "/issues",
+              "uniques": 3
+            },
+            {
+              "count": 1,
+              "path": "/Stanislas-Poisson/French-Postal-Code/activity",
+              "title": "/activity",
               "uniques": 1
             },
             {
               "count": 1,
-              "path": "/Stanislas-Poisson/French-Postal-Code/blob/1.2.0/README.md",
-              "title": "/blob/1.2.0/README.md",
-              "uniques": 1
-            },
-            {
-              "count": 1,
-              "path": "/Stanislas-Poisson/French-Postal-Code/blob/main/CHANGELOG.md",
-              "title": "/blob/main/CHANGELOG.md",
-              "uniques": 1
-            },
-            {
-              "count": 1,
-              "path": "/Stanislas-Poisson/French-Postal-Code/blob/main/LICENSE",
-              "title": "/blob/main/LICENSE",
+              "path": "/Stanislas-Poisson/French-Postal-Code/blob/main/.env.example",
+              "title": "/blob/main/.env.example",
               "uniques": 1
             },
             {
@@ -415,20 +447,8 @@
             },
             {
               "count": 1,
-              "path": "/Stanislas-Poisson/French-Postal-Code/blob/main/artisan",
-              "title": "/blob/main/artisan",
-              "uniques": 1
-            },
-            {
-              "count": 1,
               "path": "/Stanislas-Poisson/French-Postal-Code/blob/main/docker-compose.yml",
               "title": "/blob/main/docker-compose.yml",
-              "uniques": 1
-            },
-            {
-              "count": 1,
-              "path": "/Stanislas-Poisson/French-Postal-Code/blob/main/docs/release.md",
-              "title": "/blob/main/docs/release.md",
               "uniques": 1
             },
             {
@@ -436,33 +456,56 @@
               "path": "/Stanislas-Poisson/French-Postal-Code/blob/main/phpstan.neon",
               "title": "/blob/main/phpstan.neon",
               "uniques": 1
+            },
+            {
+              "count": 1,
+              "path": "/Stanislas-Poisson/French-Postal-Code/blob/main/phpunit.xml",
+              "title": "/blob/main/phpunit.xml",
+              "uniques": 1
+            },
+            {
+              "count": 1,
+              "path": "/Stanislas-Poisson/French-Postal-Code/commit/1fab9d59a82e211bf5bcd922ccf85844ec1a6bff",
+              "title": "/commit/1fab9d59a82e211bf5bcd922ccf85844ec1a6bff",
+              "uniques": 1
+            },
+            {
+              "count": 1,
+              "path": "/Stanislas-Poisson/French-Postal-Code/commit/248511bfeb000def07a9cb759191203fc5383534",
+              "title": "/commit/248511bfeb000def07a9cb759191203fc5383534",
+              "uniques": 1
             }
           ],
           "referrers": [
             {
               "count": 2,
-              "referrer": "data.gouv.fr",
+              "referrer": "github.com",
               "uniques": 2
             },
             {
-              "count": 2,
-              "referrer": "Google",
+              "count": 1,
+              "referrer": "data.gouv.fr",
+              "uniques": 1
+            },
+            {
+              "count": 1,
+              "referrer": "search.brave.com",
               "uniques": 1
             }
           ],
           "since_at": "2026-09-18T00:00:00Z"
         },
-        "updated_at": "2026-12-02T19:28:35Z",
+        "updated_at": "2026-12-04T07:00:00Z",
         "visibility": "public"
       },
       "forks": 18,
       "last_commit": "2026-11-08T17:17:38Z",
       "open_issues": 2,
-      "release_downloads": 2251,
-      "stars": 87,
+      "release_downloads": 2336,
+      "stars": 88,
       "traffic_since_at": "2026-09-18T00:00:00Z",
-      "views_total": 334,
-      "visitors_14d": 28
+      "views_total": 352,
+      "visitors_14d": 26
     },
     "traffic": {
       "clones": {
@@ -757,6 +800,26 @@
         "2026-12-01": {
           "count": 4,
           "uniques": 4
+        },
+        "2026-12-02": {
+          "count": 110,
+          "uniques": 16
+        },
+        "2026-12-03": {
+          "count": 20,
+          "uniques": 11
+        },
+        "2026-12-04": {
+          "count": 21,
+          "uniques": 15
+        },
+        "2026-12-05": {
+          "count": 15,
+          "uniques": 14
+        },
+        "2026-12-06": {
+          "count": 9,
+          "uniques": 8
         }
       },
       "views": {
@@ -1051,6 +1114,26 @@
         "2026-12-01": {
           "count": 3,
           "uniques": 3
+        },
+        "2026-12-02": {
+          "count": 6,
+          "uniques": 3
+        },
+        "2026-12-03": {
+          "count": 6,
+          "uniques": 2
+        },
+        "2026-12-04": {
+          "count": 2,
+          "uniques": 1
+        },
+        "2026-12-05": {
+          "count": 1,
+          "uniques": 1
+        },
+        "2026-12-06": {
+          "count": 3,
+          "uniques": 3
         }
       }
     }
@@ -1163,69 +1246,118 @@
       "projects": 10,
       "release_downloads": 2266,
       "stars": 87
+    },
+    "2026-12-07": {
+      "downloads_month": 4143,
+      "downloads_total": 3442,
+      "open_issues": 39,
+      "packages": 5,
+      "projects": 10,
+      "release_downloads": 2391,
+      "stars": 88
     }
   },
   "projects": {
     "devtools-resize-fix": {
-      "clones_total": 419,
+      "clones_total": 701,
       "details": {
         "community_health_percent": 100,
         "counts": {
           "branches": 2,
-          "commits": 67,
+          "commits": 98,
           "contributors": 4,
           "forks": 1,
           "open_issues_and_prs": 0,
           "open_pull_requests": 0,
-          "pull_requests": 25,
-          "releases": 4,
+          "pull_requests": 36,
+          "releases": 5,
           "stars": 0,
-          "tags": 4,
+          "tags": 5,
           "watchers": 0
         },
         "created_at": "2026-07-08T08:26:27Z",
         "default_branch": "main",
         "description": "A Chromium extension that fixes the page layout that does not reflow after a reload while DevTools is docked, by nudging the window size back and forth.",
-        "homepage": "https://chromewebstore.google.com/detail/devtools-resize-fix/dcpnklkeicghdphjbcbaccemjofdagli",
+        "homepage": "https://stanislas-poisson.fr/outils/devtools-resize-fix/",
         "id": "github:Stanislas-Poisson/devtools-resize-fix",
         "is_archived": false,
         "is_fork": false,
-        "language": "HTML",
+        "language": "TypeScript",
         "languages": {
           "HTML": {
-            "bytes": 22950,
-            "percent": 40.9
+            "bytes": 728,
+            "percent": 0.4
           },
           "JavaScript": {
-            "bytes": 22005,
-            "percent": 39.2
+            "bytes": 62506,
+            "percent": 38.1
+          },
+          "Makefile": {
+            "bytes": 382,
+            "percent": 0.2
           },
           "Python": {
-            "bytes": 10470,
-            "percent": 18.7
-          },
-          "Shell": {
-            "bytes": 655,
+            "bytes": 2048,
             "percent": 1.2
+          },
+          "SCSS": {
+            "bytes": 19067,
+            "percent": 11.6
+          },
+          "TypeScript": {
+            "bytes": 65915,
+            "percent": 40.2
+          },
+          "Vue": {
+            "bytes": 13407,
+            "percent": 8.2
           }
         },
         "license": "MIT",
-        "pushed_at": "2026-11-10T07:52:33Z",
+        "pushed_at": "2026-12-06T20:54:31Z",
         "releases": [
           {
             "assets": [
               {
-                "downloads": 0,
+                "downloads": 2,
+                "name": "devtools-resize-fix-2.0.0-chromium.crx",
+                "size": 401486
+              },
+              {
+                "downloads": 1,
+                "name": "devtools-resize-fix-2.0.0-chromium.crx.sha256",
+                "size": 110
+              },
+              {
+                "downloads": 2,
+                "name": "devtools-resize-fix-2.0.0-chromium.zip",
+                "size": 386389
+              },
+              {
+                "downloads": 1,
+                "name": "devtools-resize-fix-2.0.0-chromium.zip.sha256",
+                "size": 110
+              }
+            ],
+            "downloads": 6,
+            "prerelease": false,
+            "published_at": "2026-12-06T09:49:16Z",
+            "tag": "2.0.0"
+          },
+          {
+            "assets": [
+              {
+                "downloads": 2,
                 "name": "devtools-resize-fix-1.1.1.zip",
                 "size": 18444
               },
               {
-                "downloads": 2,
+                "downloads": 3,
                 "name": "devtools-resize-fix-1.1.1.zip.sha256",
                 "size": 101
               }
             ],
-            "downloads": 2,
+            "downloads": 5,
             "prerelease": false,
             "published_at": "2026-10-12T14:20:06Z",
             "tag": "1.1.1"
@@ -1233,12 +1365,12 @@
           {
             "assets": [
               {
-                "downloads": 2,
+                "downloads": 4,
                 "name": "devtools-resize-fix-v1.1.0.zip",
                 "size": 18446
               }
             ],
-            "downloads": 2,
+            "downloads": 4,
             "prerelease": false,
             "published_at": "2026-07-09T10:03:13Z",
             "tag": "v1.1.0"
@@ -1246,12 +1378,12 @@
           {
             "assets": [
               {
-                "downloads": 2,
+                "downloads": 4,
                 "name": "devtools-resize-fix-v1.0.1.zip",
                 "size": 9023
               }
             ],
-            "downloads": 2,
+            "downloads": 4,
             "prerelease": false,
             "published_at": "2026-07-08T08:46:24Z",
             "tag": "v1.0.1"
@@ -1259,18 +1391,18 @@
           {
             "assets": [
               {
-                "downloads": 1,
+                "downloads": 2,
                 "name": "devtools-resize-fix-v1.0.0.zip",
                 "size": 9047
               }
             ],
-            "downloads": 1,
+            "downloads": 2,
             "prerelease": false,
             "published_at": "2026-07-08T08:33:14Z",
             "tag": "v1.0.0"
           }
         ],
-        "size_kb": 698,
+        "size_kb": 3508,
         "topics": [
           "browser-extension",
           "bugfix",
@@ -1278,24 +1410,44 @@
           "chromium-extension",
           "devtools",
           "devtools-extension",
+          "edge-extension",
           "javascript",
           "manifest-v3"
         ],
         "traffic": {
-          "paths": [],
-          "referrers": [],
+          "paths": [
+            {
+              "count": 1,
+              "path": "/Stanislas-Poisson/devtools-resize-fix",
+              "title": "Overview",
+              "uniques": 1
+            },
+            {
+              "count": 1,
+              "path": "/Stanislas-Poisson/devtools-resize-fix/blob/main/PRIVACY.md",
+              "title": "/blob/main/PRIVACY.md",
+              "uniques": 1
+            }
+          ],
+          "referrers": [
+            {
+              "count": 1,
+              "referrer": "Google",
+              "uniques": 1
+            }
+          ],
           "since_at": "2026-10-08T00:00:00Z"
         },
-        "updated_at": "2026-12-02T19:28:24Z",
+        "updated_at": "2026-12-07T08:56:34Z",
         "visibility": "public"
       },
       "external_contributors": 1,
       "forks": 1,
-      "last_activity": "2026-11-10T07:52:33Z",
-      "last_release_at": "2026-10-12T14:20:06Z",
+      "last_activity": "2026-12-06T20:54:31Z",
+      "last_release_at": "2026-12-06T09:49:16Z",
       "open_issues": 0,
       "package": {},
-      "release_downloads": 7,
+      "release_downloads": 21,
       "stars": 0,
       "traffic": {
         "clones": {
@@ -1518,6 +1670,26 @@
           "2026-12-01": {
             "count": 2,
             "uniques": 2
+          },
+          "2026-12-02": {
+            "count": 1,
+            "uniques": 1
+          },
+          "2026-12-03": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-04": {
+            "count": 1,
+            "uniques": 1
+          },
+          "2026-12-05": {
+            "count": 133,
+            "uniques": 25
+          },
+          "2026-12-06": {
+            "count": 147,
+            "uniques": 23
           }
         },
         "views": {
@@ -1740,16 +1912,36 @@
           "2026-12-01": {
             "count": 0,
             "uniques": 0
+          },
+          "2026-12-02": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-03": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-04": {
+            "count": 1,
+            "uniques": 1
+          },
+          "2026-12-05": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-06": {
+            "count": 1,
+            "uniques": 1
           }
         }
       },
       "traffic_since_at": "2026-10-08T00:00:00Z",
-      "version": "1.1.1",
-      "views_total": 45,
-      "visitors_14d": 0
+      "version": "2.0.0",
+      "views_total": 47,
+      "visitors_14d": 2
     },
     "dotfiles": {
-      "clones_total": 270,
+      "clones_total": 273,
       "details": {
         "community_health_percent": 100,
         "counts": {
@@ -2027,6 +2219,26 @@
           "2026-12-01": {
             "count": 0,
             "uniques": 0
+          },
+          "2026-12-02": {
+            "count": 1,
+            "uniques": 1
+          },
+          "2026-12-03": {
+            "count": 1,
+            "uniques": 1
+          },
+          "2026-12-04": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-05": {
+            "count": 1,
+            "uniques": 1
+          },
+          "2026-12-06": {
+            "count": 0,
+            "uniques": 0
           }
         },
         "views": {
@@ -2241,6 +2453,26 @@
           "2026-12-01": {
             "count": 0,
             "uniques": 0
+          },
+          "2026-12-02": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-03": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-04": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-05": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-06": {
+            "count": 0,
+            "uniques": 0
           }
         }
       },
@@ -2250,20 +2482,20 @@
       "visitors_14d": 0
     },
     "french-postal-code": {
-      "clones_total": 156,
+      "clones_total": 331,
       "details": {
         "community_health_percent": 100,
         "counts": {
-          "branches": 8,
+          "branches": 9,
           "commits": 198,
           "contributors": 3,
           "forks": 18,
-          "open_issues_and_prs": 7,
-          "open_pull_requests": 5,
-          "pull_requests": 116,
-          "releases": 13,
-          "stars": 87,
-          "tags": 13,
+          "open_issues_and_prs": 8,
+          "open_pull_requests": 6,
+          "pull_requests": 117,
+          "releases": 14,
+          "stars": 88,
+          "tags": 14,
           "watchers": 4
         },
         "created_at": "2017-12-02T14:11:59Z",
@@ -2289,17 +2521,55 @@
           }
         },
         "license": "MIT",
-        "pushed_at": "2026-11-29T13:53:04Z",
+        "pushed_at": "2026-12-07T17:37:47Z",
         "releases": [
           {
             "assets": [
               {
-                "downloads": 36,
+                "downloads": 0,
+                "name": "french-postal-code-4.1.5-csv.zip",
+                "size": 2145321
+              },
+              {
+                "downloads": 0,
+                "name": "french-postal-code-4.1.5-json.zip",
+                "size": 2562421
+              },
+              {
+                "downloads": 0,
+                "name": "french-postal-code-4.1.5-package.zip",
+                "size": 1882629
+              },
+              {
+                "downloads": 0,
+                "name": "french-postal-code-4.1.5-sql.zip",
+                "size": 1964101
+              },
+              {
+                "downloads": 0,
+                "name": "SHA256SUMS",
+                "size": 483
+              },
+              {
+                "downloads": 0,
+                "name": "statistics.json",
+                "size": 360
+              }
+            ],
+            "downloads": 0,
+            "prerelease": false,
+            "published_at": "2026-12-07T17:37:36Z",
+            "tag": "4.1.5"
+          },
+          {
+            "assets": [
+              {
+                "downloads": 47,
                 "name": "french-postal-code-4.1.4-csv.zip",
                 "size": 2145392
               },
               {
-                "downloads": 15,
+                "downloads": 28,
                 "name": "french-postal-code-4.1.4-json.zip",
                 "size": 2562480
               },
@@ -2309,22 +2579,22 @@
                 "size": 1882706
               },
               {
-                "downloads": 15,
+                "downloads": 26,
                 "name": "french-postal-code-4.1.4-sql.zip",
                 "size": 1964167
               },
               {
-                "downloads": 21,
+                "downloads": 34,
                 "name": "SHA256SUMS",
                 "size": 483
               },
               {
-                "downloads": 35,
+                "downloads": 54,
                 "name": "statistics.json",
                 "size": 360
               }
             ],
-            "downloads": 126,
+            "downloads": 193,
             "prerelease": false,
             "published_at": "2026-11-23T16:27:40Z",
             "tag": "4.1.4"
@@ -2332,37 +2602,37 @@
           {
             "assets": [
               {
-                "downloads": 72,
+                "downloads": 73,
                 "name": "french-postal-code-4.1.3-csv.zip",
                 "size": 2145243
               },
               {
-                "downloads": 31,
+                "downloads": 32,
                 "name": "french-postal-code-4.1.3-json.zip",
                 "size": 2562560
               },
               {
-                "downloads": 5,
+                "downloads": 6,
                 "name": "french-postal-code-4.1.3-package.zip",
                 "size": 1882756
               },
               {
-                "downloads": 34,
+                "downloads": 35,
                 "name": "french-postal-code-4.1.3-sql.zip",
                 "size": 1964210
               },
               {
-                "downloads": 41,
+                "downloads": 42,
                 "name": "SHA256SUMS",
                 "size": 483
               },
               {
-                "downloads": 46,
+                "downloads": 47,
                 "name": "statistics.json",
                 "size": 360
               }
             ],
-            "downloads": 229,
+            "downloads": 235,
             "prerelease": false,
             "published_at": "2026-11-09T14:19:31Z",
             "tag": "4.1.3"
@@ -2395,12 +2665,12 @@
                 "size": 483
               },
               {
-                "downloads": 101,
+                "downloads": 102,
                 "name": "statistics.json",
                 "size": 360
               }
             ],
-            "downloads": 398,
+            "downloads": 399,
             "prerelease": false,
             "published_at": "2026-10-09T13:49:21Z",
             "tag": "4.1.2"
@@ -2428,17 +2698,17 @@
                 "size": 1964322
               },
               {
-                "downloads": 10,
+                "downloads": 11,
                 "name": "SHA256SUMS",
                 "size": 483
               },
               {
-                "downloads": 15,
+                "downloads": 16,
                 "name": "statistics.json",
                 "size": 320
               }
             ],
-            "downloads": 69,
+            "downloads": 71,
             "prerelease": false,
             "published_at": "2026-10-08T15:29:02Z",
             "tag": "4.1.1"
@@ -2471,12 +2741,12 @@
                 "size": 483
               },
               {
-                "downloads": 34,
+                "downloads": 35,
                 "name": "statistics.json",
                 "size": 320
               }
             ],
-            "downloads": 155,
+            "downloads": 156,
             "prerelease": false,
             "published_at": "2026-10-02T15:09:46Z",
             "tag": "4.0.0"
@@ -2484,37 +2754,37 @@
           {
             "assets": [
               {
-                "downloads": 100,
+                "downloads": 101,
                 "name": "French-zip-code-3.0.0-CSV.tar.gz",
                 "size": 1179192
               },
               {
-                "downloads": 314,
+                "downloads": 315,
                 "name": "French-zip-code-3.0.0-CSV.zip",
                 "size": 1178997
               },
               {
-                "downloads": 144,
+                "downloads": 145,
                 "name": "French-zip-code-3.0.0-JSON.tar.gz",
                 "size": 1397310
               },
               {
-                "downloads": 230,
+                "downloads": 231,
                 "name": "French-zip-code-3.0.0-JSON.zip",
                 "size": 1396803
               },
               {
-                "downloads": 142,
+                "downloads": 143,
                 "name": "French-zip-code-3.0.0-SQL.tar.gz",
                 "size": 1252861
               },
               {
-                "downloads": 248,
+                "downloads": 249,
                 "name": "French-zip-code-3.0.0-SQL.zip",
                 "size": 1253284
               }
             ],
-            "downloads": 1178,
+            "downloads": 1184,
             "prerelease": false,
             "published_at": "2018-07-05T12:17:30Z",
             "tag": "3.0.0"
@@ -2522,17 +2792,17 @@
           {
             "assets": [
               {
-                "downloads": 30,
+                "downloads": 31,
                 "name": "French-zip-code-2.0.0.tar.gz",
                 "size": 3794433
               },
               {
-                "downloads": 66,
+                "downloads": 67,
                 "name": "French-zip-code-2.0.0.zip",
                 "size": 3795094
               }
             ],
-            "downloads": 96,
+            "downloads": 98,
             "prerelease": false,
             "published_at": "2018-06-19T09:27:46Z",
             "tag": "2.0.0"
@@ -2580,7 +2850,7 @@
             "tag": "1.0"
           }
         ],
-        "size_kb": 11297,
+        "size_kb": 11361,
         "topics": [
           "communes",
           "csv",
@@ -2597,33 +2867,27 @@
         "traffic": {
           "paths": [
             {
-              "count": 20,
+              "count": 16,
               "path": "/Stanislas-Poisson/French-Postal-Code",
               "title": "Overview",
-              "uniques": 17
+              "uniques": 16
             },
             {
-              "count": 3,
-              "path": "/Stanislas-Poisson/French-Postal-Code/pulls",
-              "title": "/pulls",
+              "count": 4,
+              "path": "/Stanislas-Poisson/French-Postal-Code/issues",
+              "title": "/issues",
+              "uniques": 3
+            },
+            {
+              "count": 1,
+              "path": "/Stanislas-Poisson/French-Postal-Code/activity",
+              "title": "/activity",
               "uniques": 1
             },
             {
               "count": 1,
-              "path": "/Stanislas-Poisson/French-Postal-Code/blob/1.2.0/README.md",
-              "title": "/blob/1.2.0/README.md",
-              "uniques": 1
-            },
-            {
-              "count": 1,
-              "path": "/Stanislas-Poisson/French-Postal-Code/blob/main/CHANGELOG.md",
-              "title": "/blob/main/CHANGELOG.md",
-              "uniques": 1
-            },
-            {
-              "count": 1,
-              "path": "/Stanislas-Poisson/French-Postal-Code/blob/main/LICENSE",
-              "title": "/blob/main/LICENSE",
+              "path": "/Stanislas-Poisson/French-Postal-Code/blob/main/.env.example",
+              "title": "/blob/main/.env.example",
               "uniques": 1
             },
             {
@@ -2634,20 +2898,8 @@
             },
             {
               "count": 1,
-              "path": "/Stanislas-Poisson/French-Postal-Code/blob/main/artisan",
-              "title": "/blob/main/artisan",
-              "uniques": 1
-            },
-            {
-              "count": 1,
               "path": "/Stanislas-Poisson/French-Postal-Code/blob/main/docker-compose.yml",
               "title": "/blob/main/docker-compose.yml",
-              "uniques": 1
-            },
-            {
-              "count": 1,
-              "path": "/Stanislas-Poisson/French-Postal-Code/blob/main/docs/release.md",
-              "title": "/blob/main/docs/release.md",
               "uniques": 1
             },
             {
@@ -2655,33 +2907,56 @@
               "path": "/Stanislas-Poisson/French-Postal-Code/blob/main/phpstan.neon",
               "title": "/blob/main/phpstan.neon",
               "uniques": 1
+            },
+            {
+              "count": 1,
+              "path": "/Stanislas-Poisson/French-Postal-Code/blob/main/phpunit.xml",
+              "title": "/blob/main/phpunit.xml",
+              "uniques": 1
+            },
+            {
+              "count": 1,
+              "path": "/Stanislas-Poisson/French-Postal-Code/commit/1fab9d59a82e211bf5bcd922ccf85844ec1a6bff",
+              "title": "/commit/1fab9d59a82e211bf5bcd922ccf85844ec1a6bff",
+              "uniques": 1
+            },
+            {
+              "count": 1,
+              "path": "/Stanislas-Poisson/French-Postal-Code/commit/248511bfeb000def07a9cb759191203fc5383534",
+              "title": "/commit/248511bfeb000def07a9cb759191203fc5383534",
+              "uniques": 1
             }
           ],
           "referrers": [
             {
               "count": 2,
-              "referrer": "data.gouv.fr",
+              "referrer": "github.com",
               "uniques": 2
             },
             {
-              "count": 2,
-              "referrer": "Google",
+              "count": 1,
+              "referrer": "data.gouv.fr",
+              "uniques": 1
+            },
+            {
+              "count": 1,
+              "referrer": "search.brave.com",
               "uniques": 1
             }
           ],
           "since_at": "2026-11-18T00:00:00Z"
         },
-        "updated_at": "2026-12-02T19:28:35Z",
+        "updated_at": "2026-12-04T07:00:00Z",
         "visibility": "public"
       },
       "external_contributors": 0,
       "forks": 18,
-      "last_activity": "2026-11-29T13:53:04Z",
-      "last_release_at": "2026-11-23T16:27:40Z",
+      "last_activity": "2026-12-07T17:37:47Z",
+      "last_release_at": "2026-12-07T17:37:36Z",
       "open_issues": 2,
       "package": {},
-      "release_downloads": 2251,
-      "stars": 87,
+      "release_downloads": 2336,
+      "stars": 88,
       "traffic": {
         "clones": {
           "2026-11-18": {
@@ -2739,6 +3014,26 @@
           "2026-12-01": {
             "count": 4,
             "uniques": 4
+          },
+          "2026-12-02": {
+            "count": 110,
+            "uniques": 16
+          },
+          "2026-12-03": {
+            "count": 20,
+            "uniques": 11
+          },
+          "2026-12-04": {
+            "count": 21,
+            "uniques": 15
+          },
+          "2026-12-05": {
+            "count": 15,
+            "uniques": 14
+          },
+          "2026-12-06": {
+            "count": 9,
+            "uniques": 8
           }
         },
         "views": {
@@ -2797,26 +3092,46 @@
           "2026-12-01": {
             "count": 3,
             "uniques": 3
+          },
+          "2026-12-02": {
+            "count": 6,
+            "uniques": 3
+          },
+          "2026-12-03": {
+            "count": 6,
+            "uniques": 2
+          },
+          "2026-12-04": {
+            "count": 2,
+            "uniques": 1
+          },
+          "2026-12-05": {
+            "count": 1,
+            "uniques": 1
+          },
+          "2026-12-06": {
+            "count": 3,
+            "uniques": 3
           }
         }
       },
       "traffic_since_at": "2026-11-18T00:00:00Z",
-      "version": "4.1.4",
-      "views_total": 41,
-      "visitors_14d": 28
+      "version": "4.1.5",
+      "views_total": 59,
+      "visitors_14d": 26
     },
     "french-postal-code-package": {
-      "clones_total": 2097,
+      "clones_total": 2113,
       "details": {
         "community_health_percent": 100,
         "counts": {
-          "branches": 2,
+          "branches": 3,
           "commits": 112,
           "contributors": 3,
           "forks": 0,
-          "open_issues_and_prs": 0,
-          "open_pull_requests": 0,
-          "pull_requests": 55,
+          "open_issues_and_prs": 1,
+          "open_pull_requests": 1,
+          "pull_requests": 56,
           "releases": 9,
           "stars": 0,
           "tags": 9,
@@ -2845,7 +3160,7 @@
           }
         },
         "license": "MIT",
-        "pushed_at": "2026-12-02T20:42:08Z",
+        "pushed_at": "2026-12-07T17:38:33Z",
         "releases": [
           {
             "assets": [],
@@ -2954,7 +3269,7 @@
       },
       "external_contributors": 0,
       "forks": 0,
-      "last_activity": "2026-12-02T20:42:08Z",
+      "last_activity": "2026-12-07T17:38:33Z",
       "last_release_at": "2026-11-23T16:34:28Z",
       "open_issues": 0,
       "package": {
@@ -2970,7 +3285,7 @@
           "latest_release_at": "2026-11-23T16:32:08+00:00",
           "name": "stanislas-poisson/french-postal-code",
           "suggesters": 0,
-          "versions": 11
+          "versions": 12
         },
         "monthly": 4,
         "stars": 0,
@@ -3200,6 +3515,26 @@
           "2026-12-01": {
             "count": 5,
             "uniques": 4
+          },
+          "2026-12-02": {
+            "count": 5,
+            "uniques": 3
+          },
+          "2026-12-03": {
+            "count": 3,
+            "uniques": 2
+          },
+          "2026-12-04": {
+            "count": 5,
+            "uniques": 3
+          },
+          "2026-12-05": {
+            "count": 1,
+            "uniques": 1
+          },
+          "2026-12-06": {
+            "count": 2,
+            "uniques": 2
           }
         },
         "views": {
@@ -3422,6 +3757,26 @@
           "2026-12-01": {
             "count": 0,
             "uniques": 0
+          },
+          "2026-12-02": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-03": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-04": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-05": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-06": {
+            "count": 0,
+            "uniques": 0
           }
         }
       },
@@ -3431,7 +3786,7 @@
       "visitors_14d": 5
     },
     "job-application-tracker": {
-      "clones_total": 4099,
+      "clones_total": 4119,
       "details": {
         "community_health_percent": 100,
         "counts": {
@@ -3500,15 +3855,21 @@
         "traffic": {
           "paths": [
             {
-              "count": 2,
+              "count": 1,
               "path": "/Stanislas-Poisson/job-application-tracker",
               "title": "Overview",
-              "uniques": 2
+              "uniques": 1
             },
             {
               "count": 1,
               "path": "/Stanislas-Poisson/job-application-tracker/issues/43",
               "title": "/issues/43",
+              "uniques": 1
+            },
+            {
+              "count": 1,
+              "path": "/Stanislas-Poisson/job-application-tracker/pull/204",
+              "title": "/pull/204",
               "uniques": 1
             },
             {
@@ -3753,6 +4114,26 @@
           "2026-12-01": {
             "count": 54,
             "uniques": 4
+          },
+          "2026-12-02": {
+            "count": 8,
+            "uniques": 4
+          },
+          "2026-12-03": {
+            "count": 5,
+            "uniques": 3
+          },
+          "2026-12-04": {
+            "count": 3,
+            "uniques": 3
+          },
+          "2026-12-05": {
+            "count": 3,
+            "uniques": 2
+          },
+          "2026-12-06": {
+            "count": 1,
+            "uniques": 1
           }
         },
         "views": {
@@ -3975,16 +4356,36 @@
           "2026-12-01": {
             "count": 0,
             "uniques": 0
+          },
+          "2026-12-02": {
+            "count": 1,
+            "uniques": 1
+          },
+          "2026-12-03": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-04": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-05": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-06": {
+            "count": 0,
+            "uniques": 0
           }
         }
       },
       "traffic_since_at": "2026-10-08T00:00:00Z",
       "version": null,
-      "views_total": 22,
+      "views_total": 23,
       "visitors_14d": 3
     },
     "kmark": {
-      "clones_total": 278,
+      "clones_total": 289,
       "details": {
         "community_health_percent": 100,
         "counts": {
@@ -3992,7 +4393,7 @@
           "commits": 105,
           "contributors": 2,
           "forks": 1,
-          "open_issues_and_prs": 0,
+          "open_issues_and_prs": 2,
           "open_pull_requests": 0,
           "pull_requests": 36,
           "releases": 3,
@@ -4093,7 +4494,7 @@
       "forks": 1,
       "last_activity": "2026-11-10T07:52:25Z",
       "last_release_at": "2026-10-06T15:09:58Z",
-      "open_issues": 0,
+      "open_issues": 2,
       "package": {
         "details": {
           "dependents": 0,
@@ -4337,6 +4738,26 @@
           "2026-12-01": {
             "count": 3,
             "uniques": 2
+          },
+          "2026-12-02": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-03": {
+            "count": 6,
+            "uniques": 4
+          },
+          "2026-12-04": {
+            "count": 2,
+            "uniques": 1
+          },
+          "2026-12-05": {
+            "count": 2,
+            "uniques": 1
+          },
+          "2026-12-06": {
+            "count": 1,
+            "uniques": 1
           }
         },
         "views": {
@@ -4559,6 +4980,26 @@
           "2026-12-01": {
             "count": 2,
             "uniques": 1
+          },
+          "2026-12-02": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-03": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-04": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-05": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-06": {
+            "count": 0,
+            "uniques": 0
           }
         }
       },
@@ -4568,7 +5009,7 @@
       "visitors_14d": 5
     },
     "php-dev-tools": {
-      "clones_total": 839,
+      "clones_total": 880,
       "details": {
         "community_health_percent": 100,
         "counts": {
@@ -4721,9 +5162,9 @@
         "details": {
           "dependents": 4,
           "downloads": {
-            "daily": 5,
-            "monthly": 1028,
-            "total": 3349
+            "daily": 37,
+            "monthly": 675,
+            "total": 3426
           },
           "favers": 0,
           "language": "PHP",
@@ -4732,9 +5173,9 @@
           "suggesters": 0,
           "versions": 12
         },
-        "monthly": 1028,
+        "monthly": 675,
         "stars": 0,
-        "total": 3349,
+        "total": 3426,
         "version": "2.1.1"
       },
       "release_downloads": 0,
@@ -4960,6 +5401,26 @@
           "2026-12-01": {
             "count": 20,
             "uniques": 6
+          },
+          "2026-12-02": {
+            "count": 24,
+            "uniques": 8
+          },
+          "2026-12-03": {
+            "count": 5,
+            "uniques": 4
+          },
+          "2026-12-04": {
+            "count": 4,
+            "uniques": 3
+          },
+          "2026-12-05": {
+            "count": 7,
+            "uniques": 6
+          },
+          "2026-12-06": {
+            "count": 1,
+            "uniques": 1
           }
         },
         "views": {
@@ -5182,6 +5643,26 @@
           "2026-12-01": {
             "count": 0,
             "uniques": 0
+          },
+          "2026-12-02": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-03": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-04": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-05": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-06": {
+            "count": 0,
+            "uniques": 0
           }
         }
       },
@@ -5191,7 +5672,7 @@
       "visitors_14d": 4
     },
     "pptx-enigma": {
-      "clones_total": 370,
+      "clones_total": 379,
       "details": {
         "community_health_percent": 100,
         "counts": {
@@ -5258,10 +5739,10 @@
               "uniques": 2
             },
             {
-              "count": 2,
+              "count": 1,
               "path": "/Stanislas-Poisson/pptx-enigma/blob/main/README.md",
               "title": "/blob/main/README.md",
-              "uniques": 2
+              "uniques": 1
             },
             {
               "count": 1,
@@ -5273,12 +5754,6 @@
               "count": 1,
               "path": "/Stanislas-Poisson/pptx-enigma/pull/55",
               "title": "/pull/55",
-              "uniques": 1
-            },
-            {
-              "count": 1,
-              "path": "/Stanislas-Poisson/pptx-enigma/pull/56",
-              "title": "/pull/56",
               "uniques": 1
             }
           ],
@@ -5536,6 +6011,26 @@
           "2026-12-01": {
             "count": 3,
             "uniques": 2
+          },
+          "2026-12-02": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-03": {
+            "count": 2,
+            "uniques": 1
+          },
+          "2026-12-04": {
+            "count": 3,
+            "uniques": 2
+          },
+          "2026-12-05": {
+            "count": 3,
+            "uniques": 2
+          },
+          "2026-12-06": {
+            "count": 1,
+            "uniques": 1
           }
         },
         "views": {
@@ -5758,29 +6253,49 @@
           "2026-12-01": {
             "count": 1,
             "uniques": 1
+          },
+          "2026-12-02": {
+            "count": 1,
+            "uniques": 1
+          },
+          "2026-12-03": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-04": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-05": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-06": {
+            "count": 0,
+            "uniques": 0
           }
         }
       },
       "traffic_since_at": "2026-10-08T00:00:00Z",
       "version": "1.0.0",
-      "views_total": 44,
-      "visitors_14d": 6
+      "views_total": 45,
+      "visitors_14d": 5
     },
     "stanislas-js-dev-tools": {
-      "clones_total": 1996,
+      "clones_total": 2260,
       "details": {
         "community_health_percent": 100,
         "counts": {
-          "branches": 2,
-          "commits": 151,
+          "branches": 7,
+          "commits": 166,
           "contributors": 2,
           "forks": 0,
-          "open_issues_and_prs": 0,
-          "open_pull_requests": 0,
-          "pull_requests": 79,
-          "releases": 12,
+          "open_issues_and_prs": 5,
+          "open_pull_requests": 5,
+          "pull_requests": 93,
+          "releases": 14,
           "stars": 0,
-          "tags": 12,
+          "tags": 14,
           "watchers": 0
         },
         "created_at": "2026-10-09T20:31:51Z",
@@ -5793,17 +6308,31 @@
         "language": "JavaScript",
         "languages": {
           "JavaScript": {
-            "bytes": 63487,
-            "percent": 86.2
+            "bytes": 65214,
+            "percent": 86.5
           },
           "Shell": {
             "bytes": 10203,
-            "percent": 13.8
+            "percent": 13.5
           }
         },
         "license": "MIT",
-        "pushed_at": "2026-11-30T13:41:17Z",
+        "pushed_at": "2026-12-06T19:52:49Z",
         "releases": [
+          {
+            "assets": [],
+            "downloads": 0,
+            "prerelease": false,
+            "published_at": "2026-12-05T18:01:01Z",
+            "tag": "3.4.0"
+          },
+          {
+            "assets": [],
+            "downloads": 0,
+            "prerelease": false,
+            "published_at": "2026-12-04T19:47:31Z",
+            "tag": "3.3.2"
+          },
           {
             "assets": [],
             "downloads": 0,
@@ -5889,7 +6418,7 @@
             "tag": "1.0.0"
           }
         ],
-        "size_kb": 1239,
+        "size_kb": 1712,
         "topics": [
           "code-quality",
           "dev-tools",
@@ -5919,6 +6448,18 @@
             },
             {
               "count": 1,
+              "path": "/Stanislas-Poisson/js-dev-tools/pull/46",
+              "title": "/pull/46",
+              "uniques": 1
+            },
+            {
+              "count": 1,
+              "path": "/Stanislas-Poisson/js-dev-tools/pull/47",
+              "title": "/pull/47",
+              "uniques": 1
+            },
+            {
+              "count": 1,
               "path": "/Stanislas-Poisson/js-dev-tools/pull/48",
               "title": "/pull/48",
               "uniques": 1
@@ -5931,8 +6472,14 @@
             },
             {
               "count": 1,
-              "path": "/Stanislas-Poisson/js-dev-tools/pull/61",
-              "title": "/pull/61",
+              "path": "/Stanislas-Poisson/js-dev-tools/pull/52",
+              "title": "/pull/52",
+              "uniques": 1
+            },
+            {
+              "count": 1,
+              "path": "/Stanislas-Poisson/js-dev-tools/pull/58",
+              "title": "/pull/58",
               "uniques": 1
             }
           ],
@@ -5950,30 +6497,30 @@
       },
       "external_contributors": 0,
       "forks": 0,
-      "last_activity": "2026-11-30T13:41:17Z",
-      "last_release_at": "2026-11-30T13:41:27Z",
+      "last_activity": "2026-12-06T19:52:49Z",
+      "last_release_at": "2026-12-05T18:01:01Z",
       "open_issues": 0,
       "package": {
         "details": {
           "created_at": "2026-10-11T21:24:04.284Z",
           "dependencies": 18,
           "downloads": {
-            "daily": 139,
-            "monthly": 2837,
-            "weekly": 1015,
-            "yearly": 4500
+            "daily": 58,
+            "monthly": 3464,
+            "weekly": 1638,
+            "yearly": 5249
           },
-          "latest_release_at": "2026-11-30T13:42:54.360Z",
+          "latest_release_at": "2026-12-05T18:02:28.162Z",
           "license": "MIT",
           "maintainers": 1,
           "name": "@stanislas-poisson/js-dev-tools",
-          "unpacked_size": 31958,
-          "versions": 13
+          "unpacked_size": 33015,
+          "versions": 15
         },
-        "monthly": 2837,
-        "total": 4500,
+        "monthly": 3464,
+        "total": 5249,
         "total_label": "downloads / year",
-        "version": "3.3.1"
+        "version": "3.4.0"
       },
       "release_downloads": 0,
       "stars": 0,
@@ -6198,6 +6745,26 @@
           "2026-12-01": {
             "count": 84,
             "uniques": 22
+          },
+          "2026-12-02": {
+            "count": 3,
+            "uniques": 3
+          },
+          "2026-12-03": {
+            "count": 5,
+            "uniques": 4
+          },
+          "2026-12-04": {
+            "count": 149,
+            "uniques": 34
+          },
+          "2026-12-05": {
+            "count": 70,
+            "uniques": 22
+          },
+          "2026-12-06": {
+            "count": 37,
+            "uniques": 9
           }
         },
         "views": {
@@ -6420,84 +6987,154 @@
           "2026-12-01": {
             "count": 1,
             "uniques": 1
+          },
+          "2026-12-02": {
+            "count": 4,
+            "uniques": 1
+          },
+          "2026-12-03": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-04": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-05": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-06": {
+            "count": 0,
+            "uniques": 0
           }
         }
       },
       "traffic_since_at": "2026-10-08T00:00:00Z",
-      "version": "3.3.1",
-      "views_total": 14,
+      "version": "3.4.0",
+      "views_total": 18,
       "visitors_14d": 2
     },
     "teams-auto-presence": {
-      "clones_total": 902,
+      "clones_total": 1129,
       "details": {
         "community_health_percent": 100,
         "counts": {
-          "branches": 3,
-          "commits": 64,
+          "branches": 2,
+          "commits": 85,
           "contributors": 3,
           "forks": 0,
-          "open_issues_and_prs": 3,
-          "open_pull_requests": 1,
-          "pull_requests": 42,
-          "releases": 5,
+          "open_issues_and_prs": 1,
+          "open_pull_requests": 0,
+          "pull_requests": 50,
+          "releases": 6,
           "stars": 0,
-          "tags": 5,
+          "tags": 6,
           "watchers": 0
         },
         "created_at": "2026-08-03T14:27:56Z",
         "default_branch": "main",
-        "description": "A Chrome, Chromium and Firefox extension that sets your Microsoft Teams presence status on a configurable weekly schedule.",
-        "homepage": "https://chromewebstore.google.com/detail/teams-auto-presence/ccecckoeekjnndicanahkpoblpgdocel",
+        "description": "A Chrome, Edge, Brave, Opera and Firefox extension that sets your Microsoft Teams presence status on a configurable weekly schedule.",
+        "homepage": "https://stanislas-poisson.fr/outils/teams-auto-presence/",
         "id": "github:Stanislas-Poisson/teams-auto-presence",
         "is_archived": false,
         "is_fork": false,
-        "language": "JavaScript",
+        "language": "TypeScript",
         "languages": {
           "HTML": {
-            "bytes": 22419,
-            "percent": 28.5
+            "bytes": 617,
+            "percent": 0.3
           },
           "JavaScript": {
-            "bytes": 46388,
-            "percent": 58.9
+            "bytes": 60031,
+            "percent": 30.7
+          },
+          "Makefile": {
+            "bytes": 382,
+            "percent": 0.2
           },
           "Python": {
-            "bytes": 7709,
-            "percent": 9.8
+            "bytes": 1769,
+            "percent": 0.9
           },
-          "Shell": {
-            "bytes": 2177,
-            "percent": 2.8
+          "SCSS": {
+            "bytes": 21030,
+            "percent": 10.7
+          },
+          "TypeScript": {
+            "bytes": 92477,
+            "percent": 47.2
+          },
+          "Vue": {
+            "bytes": 19508,
+            "percent": 10.0
           }
         },
         "license": "MIT",
-        "pushed_at": "2026-12-01T06:39:14Z",
+        "pushed_at": "2026-12-06T20:54:50Z",
         "releases": [
           {
             "assets": [
               {
+                "downloads": 2,
+                "name": "teams-auto-presence-2.0.0-chromium.crx",
+                "size": 500006
+              },
+              {
                 "downloads": 1,
+                "name": "teams-auto-presence-2.0.0-chromium.crx.sha256",
+                "size": 110
+              },
+              {
+                "downloads": 2,
+                "name": "teams-auto-presence-2.0.0-chromium.zip",
+                "size": 488505
+              },
+              {
+                "downloads": 1,
+                "name": "teams-auto-presence-2.0.0-chromium.zip.sha256",
+                "size": 110
+              },
+              {
+                "downloads": 2,
+                "name": "teams-auto-presence-2.0.0-firefox.zip",
+                "size": 488613
+              },
+              {
+                "downloads": 1,
+                "name": "teams-auto-presence-2.0.0-firefox.zip.sha256",
+                "size": 109
+              }
+            ],
+            "downloads": 9,
+            "prerelease": false,
+            "published_at": "2026-12-06T13:50:19Z",
+            "tag": "2.0.0"
+          },
+          {
+            "assets": [
+              {
+                "downloads": 2,
                 "name": "teams-auto-presence-1.1.3-firefox.zip",
                 "size": 28881
               },
               {
-                "downloads": 0,
+                "downloads": 1,
                 "name": "teams-auto-presence-1.1.3-firefox.zip.sha256",
                 "size": 109
               },
               {
-                "downloads": 1,
+                "downloads": 2,
                 "name": "teams-auto-presence-1.1.3.zip",
                 "size": 28639
               },
               {
-                "downloads": 0,
+                "downloads": 1,
                 "name": "teams-auto-presence-1.1.3.zip.sha256",
                 "size": 101
               }
             ],
-            "downloads": 2,
+            "downloads": 6,
             "prerelease": false,
             "published_at": "2026-10-12T14:19:03Z",
             "tag": "1.1.3"
@@ -6505,27 +7142,27 @@
           {
             "assets": [
               {
-                "downloads": 1,
+                "downloads": 2,
                 "name": "teams-auto-presence-1.1.2-firefox.zip",
                 "size": 31471
               },
               {
-                "downloads": 0,
+                "downloads": 1,
                 "name": "teams-auto-presence-1.1.2-firefox.zip.sha256",
                 "size": 109
               },
               {
-                "downloads": 1,
+                "downloads": 2,
                 "name": "teams-auto-presence-1.1.2.zip",
                 "size": 31229
               },
               {
-                "downloads": 0,
+                "downloads": 1,
                 "name": "teams-auto-presence-1.1.2.zip.sha256",
                 "size": 101
               }
             ],
-            "downloads": 2,
+            "downloads": 6,
             "prerelease": false,
             "published_at": "2026-10-12T10:53:11Z",
             "tag": "1.1.2"
@@ -6533,27 +7170,27 @@
           {
             "assets": [
               {
-                "downloads": 1,
+                "downloads": 2,
                 "name": "teams-auto-presence-1.1.1-firefox.zip",
                 "size": 31340
               },
               {
-                "downloads": 0,
+                "downloads": 1,
                 "name": "teams-auto-presence-1.1.1-firefox.zip.sha256",
                 "size": 109
               },
               {
-                "downloads": 1,
+                "downloads": 2,
                 "name": "teams-auto-presence-1.1.1.zip",
                 "size": 31098
               },
               {
-                "downloads": 0,
+                "downloads": 1,
                 "name": "teams-auto-presence-1.1.1.zip.sha256",
                 "size": 101
               }
             ],
-            "downloads": 2,
+            "downloads": 6,
             "prerelease": false,
             "published_at": "2026-10-12T09:24:21Z",
             "tag": "1.1.1"
@@ -6561,27 +7198,27 @@
           {
             "assets": [
               {
-                "downloads": 0,
+                "downloads": 1,
                 "name": "teams-auto-presence-1.1.0-firefox.zip",
                 "size": 31346
               },
               {
-                "downloads": 0,
+                "downloads": 1,
                 "name": "teams-auto-presence-1.1.0-firefox.zip.sha256",
                 "size": 109
               },
               {
-                "downloads": 0,
+                "downloads": 1,
                 "name": "teams-auto-presence-1.1.0.zip",
                 "size": 31103
               },
               {
-                "downloads": 0,
+                "downloads": 1,
                 "name": "teams-auto-presence-1.1.0.zip.sha256",
                 "size": 101
               }
             ],
-            "downloads": 0,
+            "downloads": 4,
             "prerelease": false,
             "published_at": "2026-10-06T11:52:20Z",
             "tag": "1.1.0"
@@ -6589,22 +7226,23 @@
           {
             "assets": [
               {
-                "downloads": 2,
+                "downloads": 3,
                 "name": "teams-auto-presence-v1.0.0.zip",
                 "size": 30631
               }
             ],
-            "downloads": 2,
+            "downloads": 3,
             "prerelease": false,
             "published_at": "2026-08-03T15:53:36Z",
             "tag": "v1.0.0"
           }
         ],
-        "size_kb": 1646,
+        "size_kb": 4698,
         "topics": [
           "automation",
           "chrome-extension",
           "chromium-extension",
+          "edge-extension",
           "firefox-extension",
           "javascript",
           "manifest-v3",
@@ -6614,12 +7252,6 @@
         ],
         "traffic": {
           "paths": [
-            {
-              "count": 1,
-              "path": "/Stanislas-Poisson/teams-auto-presence/pull/55",
-              "title": "/pull/55",
-              "uniques": 1
-            },
             {
               "count": 1,
               "path": "/Stanislas-Poisson/teams-auto-presence/pull/56",
@@ -6636,16 +7268,16 @@
           "referrers": [],
           "since_at": "2026-10-08T00:00:00Z"
         },
-        "updated_at": "2026-12-02T19:28:30Z",
+        "updated_at": "2026-12-07T08:56:32Z",
         "visibility": "public"
       },
       "external_contributors": 0,
       "forks": 0,
-      "last_activity": "2026-12-01T06:39:14Z",
-      "last_release_at": "2026-10-12T14:19:03Z",
-      "open_issues": 2,
+      "last_activity": "2026-12-06T20:54:50Z",
+      "last_release_at": "2026-12-06T13:50:19Z",
+      "open_issues": 1,
       "package": {},
-      "release_downloads": 8,
+      "release_downloads": 34,
       "stars": 0,
       "traffic": {
         "clones": {
@@ -6868,6 +7500,26 @@
           "2026-12-01": {
             "count": 9,
             "uniques": 4
+          },
+          "2026-12-02": {
+            "count": 1,
+            "uniques": 1
+          },
+          "2026-12-03": {
+            "count": 1,
+            "uniques": 1
+          },
+          "2026-12-04": {
+            "count": 4,
+            "uniques": 3
+          },
+          "2026-12-05": {
+            "count": 2,
+            "uniques": 2
+          },
+          "2026-12-06": {
+            "count": 219,
+            "uniques": 33
           }
         },
         "views": {
@@ -7090,81 +7742,101 @@
           "2026-12-01": {
             "count": 1,
             "uniques": 1
+          },
+          "2026-12-02": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-03": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-04": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-05": {
+            "count": 0,
+            "uniques": 0
+          },
+          "2026-12-06": {
+            "count": 0,
+            "uniques": 0
           }
         }
       },
       "traffic_since_at": "2026-10-08T00:00:00Z",
-      "version": "1.1.3",
+      "version": "2.0.0",
       "views_total": 42,
       "visitors_14d": 1
     }
   },
   "totals": {
-    "downloads_month": 3869,
-    "downloads_total": 3365,
-    "open_issues": 38,
+    "downloads_month": 4143,
+    "downloads_total": 3442,
+    "open_issues": 39,
     "packages": 5,
     "projects": 10,
-    "release_downloads": 2266,
-    "stars": 87
+    "release_downloads": 2391,
+    "stars": 88
   },
   "totals_detailed": {
-    "clones": 11426,
+    "clones": 12474,
     "counts": {
-      "branches": 32,
-      "commits": 1186,
+      "branches": 38,
+      "commits": 1253,
       "contributors": 24,
       "forks": 20,
-      "open_issues_and_prs": 50,
-      "open_pull_requests": 12,
-      "pull_requests": 571,
-      "releases": 57,
-      "stars": 87,
-      "tags": 57,
+      "open_issues_and_prs": 57,
+      "open_pull_requests": 18,
+      "pull_requests": 606,
+      "releases": 62,
+      "stars": 88,
+      "tags": 62,
       "watchers": 4
     },
-    "downloads_month": 3869,
+    "downloads_month": 4143,
     "languages": {
       "HTML": {
-        "bytes": 46723,
-        "percent": 1.4
+        "bytes": 2699,
+        "percent": 0.1
       },
       "JavaScript": {
-        "bytes": 358238,
-        "percent": 10.6
+        "bytes": 414109,
+        "percent": 11.5
       },
       "Makefile": {
-        "bytes": 6312,
+        "bytes": 7076,
         "percent": 0.2
       },
       "PHP": {
         "bytes": 719136,
-        "percent": 21.3
+        "percent": 20.0
       },
       "Python": {
-        "bytes": 33900,
-        "percent": 1.0
-      },
-      "SCSS": {
-        "bytes": 15941,
+        "bytes": 19538,
         "percent": 0.5
       },
+      "SCSS": {
+        "bytes": 56038,
+        "percent": 1.6
+      },
       "Shell": {
-        "bytes": 45084,
-        "percent": 1.3
+        "bytes": 42252,
+        "percent": 1.2
       },
       "TypeScript": {
-        "bytes": 1855732,
-        "percent": 55.1
+        "bytes": 2014124,
+        "percent": 56.0
       },
       "Vue": {
-        "bytes": 287487,
-        "percent": 8.5
+        "bytes": 320402,
+        "percent": 8.9
       }
     },
     "projects": 10,
-    "release_downloads": 2266,
-    "views": 342
+    "release_downloads": 2391,
+    "views": 368
   },
-  "updated_at": "2026-12-02"
+  "updated_at": "2026-12-07"
 }
