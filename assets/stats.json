@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T14:04:23Z",
+  "generated_at": "2026-12-28T15:27:06Z",
   "public_repos": 12,
   "public_gists": 3,
   "total_stars": 88,
@@ -11,7 +11,7 @@
     },
     {
       "name": "PHP",
-      "pct": 20.0
+      "pct": 19.9
     },
     {
       "name": "JavaScript",
@@ -23,7 +23,7 @@
     },
     {
       "name": "Autres",
-      "pct": 3.6
+      "pct": 3.7
     }
   ]
 }
